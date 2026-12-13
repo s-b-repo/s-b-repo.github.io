@@ -2,7 +2,7 @@
 # https://cybersec.org.za/.well-known/security.txt
 
 Contact: mailto:stephanbotesIT@proton.me
-Contact: https://cybersec.org.za/contact.html
+Contact: https://cybersec.org.za/contact
 
 # Update this before the date passes — an expired security.txt is treated as invalid.
 Expires: 2027-08-03T00:00:00.000Z

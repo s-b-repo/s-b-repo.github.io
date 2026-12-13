@@ -17,21 +17,21 @@
 <meta name="author" content="Cyber Sec" />
 <!-- Unlinked and noindex until the company details placeholders are completed. -->
 <meta name="robots" content="noindex, nofollow" />
-<link rel="canonical" href="https://cybersec.org.za/terms.html" />
-<link rel="alternate" hreflang="en" href="https://cybersec.org.za/terms.html" />
-<link rel="alternate" hreflang="en-ZA" href="https://cybersec.org.za/terms.html" />
-<link rel="alternate" hreflang="x-default" href="https://cybersec.org.za/terms.html" />
+<link rel="canonical" href="https://cybersec.org.za/terms" />
+<link rel="alternate" hreflang="en" href="https://cybersec.org.za/terms" />
+<link rel="alternate" hreflang="en-ZA" href="https://cybersec.org.za/terms" />
+<link rel="alternate" hreflang="x-default" href="https://cybersec.org.za/terms" />
 <link rel="alternate" type="application/atom+xml" title="Cyber Sec Articles Feed" href="https://cybersec.org.za/feed.xml" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/chakrapetch-600.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/chakrapetch-700.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibmplexsans-var.woff2" crossorigin />
-<meta name="theme-color" content="#000000" />
+<meta name="theme-color" content="#08111f" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Cyber Sec" />
 <meta property="og:title" content="Terms of Use & Sale | Cyber Sec" />
 <meta property="og:description" content="Terms governing use of cybersec.org.za, the security tooling we publish, and work commissioned from us. Includes the ECTA section 43 supplier disclosures." />
-<meta property="og:url" content="https://cybersec.org.za/terms.html" />
+<meta property="og:url" content="https://cybersec.org.za/terms" />
 <meta property="og:image" content="https://cybersec.org.za/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -45,55 +45,59 @@
 
 <!-- Self-hosted fonts: @font-face lives at the top of styles.css. -->
 
-<link rel="stylesheet" href="assets/styles.css?v=f09539e5" />
+<link rel="stylesheet" href="assets/styles.css?v=66781566" />
 </head>
 
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="grain" aria-hidden="true"></div>
 <div class="bg-grid" aria-hidden="true"></div>
-<div class="scanlines" aria-hidden="true"></div>
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <!-- ───────────────────────── header ───────────────────────── -->
-<header class="site-header" id="top">
+<header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="Cyber Sec, home">
-      <span class="brand-mark" aria-hidden="true">
-        <canvas id="globe-canvas" width="60" height="60" aria-hidden="true"></canvas>
-      </span>
+    <a class="brand" href="/" aria-label="Cyber Sec, home">
+      <span class="brand-mark" aria-hidden="true"><canvas id="globe-canvas" width="44" height="44"></canvas></span>
       <span class="brand-text">CYBER<i>SEC</i></span>
     </a>
-
     <nav class="nav" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="store.html">Store</a>
-      <a href="tools.html">Tools</a>
-      <a href="about.html">About</a>
-      <a href="resources.html">Resources</a>
-      <a href="research.html">Research</a>
-      <a href="learning.html">Learning</a>
-      <a href="facts.html">Facts</a>
-      <a class="nav-cta" href="contact.html">Contact</a>
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/store">Store</a>
+      <a href="/tools">Tools</a>
+      <a href="/about">About</a>
+      <a href="/resources">Resources</a>
+      <a href="/research">Research</a>
+      <a href="/learning">Learning</a>
+      <a href="/facts">Facts</a>
+      <a href="/contact" class="nav-cta">Get in touch</a>
     </nav>
-
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="mobile-nav" id="mobile-nav" hidden>
-    <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="store.html">Store</a>
-    <a href="tools.html">Tools</a>
-    <a href="about.html">About</a>
-    <a href="resources.html">Resources</a>
-    <a href="research.html">Research</a>
-    <a href="learning.html">Learning</a>
-    <a href="facts.html">Facts</a>
-    <a href="contact.html">Contact</a>
+    <div class="header-actions">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="/terms" hreflang="en" aria-label="English" aria-current="true">EN</a>
+        <a href="/af/" hreflang="af" aria-label="Afrikaans (Home overview)" title="Afrikaans (Home overview)">AF</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary class="nav-toggle" aria-controls="mobile-nav">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          <span class="sr-only">Primary menu</span>
+        </summary>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Primary">
+          <div class="wrap mobile-nav-inner">
+            <a href="/">Home</a>
+            <a href="/services">Services</a>
+            <a href="/store">Store</a>
+            <a href="/tools">Tools</a>
+            <a href="/about">About</a>
+            <a href="/resources">Resources</a>
+            <a href="/research">Research</a>
+            <a href="/learning">Learning</a>
+            <a href="/facts">Facts</a>
+            <a href="/contact" class="nav-cta">Get in touch</a>
+          </div>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 
@@ -142,13 +146,13 @@
           <tr><td>Contact</td><td><a href="mailto:stephanbotesIT@proton.me">stephanbotesIT@proton.me</a> · <a href="https://cybersec.org.za/">cybersec.org.za</a></td></tr>
           <tr><td>Physical address</td><td><span class="legal-todo">NOT PUBLISHED — see note in company details</span></td></tr>
           <tr><td>Membership of self-regulatory bodies</td><td>None</td></tr>
-          <tr><td>Description of goods and services</td><td>Security tooling published as source, and professional services: custom pentesting tools, vulnerability research and exploit development, code audits, open-source security audits, vendor product security testing, and detection engineering. See <a href="services.html">Services</a> and <a href="store.html">Store</a>.</td></tr>
+          <tr><td>Description of goods and services</td><td>Security tooling published as source, and professional services: custom pentesting tools, vulnerability research and exploit development, code audits, open-source security audits, vendor product security testing, and detection engineering. See <a href="/services">Services</a> and <a href="/store">Store</a>.</td></tr>
           <tr><td>Price</td><td>Quoted in United States dollars. Prices shown on the store are starting points; local-currency figures are indicative conversions only. Every engagement is quoted in writing before it begins.</td></tr>
           <tr><td>Manner of payment</td><td>Electronic funds transfer against invoice. Terms are set out in the engagement agreement.</td></tr>
           <tr><td>Time for performance</td><td>Agreed per engagement and recorded in writing before work starts.</td></tr>
           <tr><td>Return, exchange and refund policy</td><td>See clause 6.</td></tr>
           <tr><td>Dispute resolution</td><td>See clause 10.</td></tr>
-          <tr><td>Security procedures for payment and personal information</td><td>See our <a href="privacy.html">Privacy Notice</a>. Card details are never collected by this site.</td></tr>
+          <tr><td>Security procedures for payment and personal information</td><td>See our <a href="/privacy">Privacy Notice</a>. Card details are never collected by this site.</td></tr>
         </tbody>
       </table>
 
@@ -156,7 +160,7 @@
       <p>The site is provided for information. You may read it, quote it with attribution, and link
       to it. You may not attempt to compromise it, disrupt it, or use it to host or distribute
       anything. Testing the security of this site is welcome — but only under our
-      <a href="disclosure.html">Responsible Disclosure Policy</a>, which sets out what is and is not
+      <a href="/disclosure">Responsible Disclosure Policy</a>, which sets out what is and is not
       in scope.</p>
 
       <h2>3. The tooling — authorised use only</h2>
@@ -272,22 +276,21 @@
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <span class="brand-text">CYBER<i>SEC</i></span>
-      <p>Custom pentesting tooling · vulnerability research · code audits · OSS audits · vendor testing · detection engineering. Remote &amp; on-site.</p>
+      <p>Code auditing and hardening, vulnerability research, vendor testing and detection engineering.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="store.html">Store</a>
-      <a href="tools.html">Tools</a>
-      <a href="about.html">About</a>
-      <a href="resources.html">Resources</a>
-      <a href="research.html">Research</a>
-      <a href="learning.html">Learning</a>
-      <a href="facts.html">Facts</a>
-      <a href="contact.html">Contact</a>
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/store">Store</a>
+      <a href="/tools">Tools</a>
+      <a href="/about">About</a>
+      <a href="/resources">Resources</a>
+      <a href="/research">Research</a>
+      <a href="/learning">Learning</a>
+      <a href="/facts">Facts</a>
+      <a href="/contact">Contact</a>
     </nav>
     <div class="footer-meta">
-      <!--<a href="mailto:stephanbotesIT@proton.me">stephanbotesIT@proton.me</a>-->
       <a href="mailto:stephanbotesIT@proton.me">stephanbotesIT@proton.me</a>
       <a href="/.well-known/security.txt">security.txt</a>
       <span>&copy; <span id="year">2026</span> Cyber Sec. Authorized testing only.</span>
@@ -297,6 +300,6 @@
 
 <a class="to-top" href="#top" aria-label="Back to top">&uarr;</a>
 
-<script src="assets/main.js?v=e9de9559" defer></script>
+<script src="assets/main.js?v=eeefd7b5" defer></script>
 </body>
 </html>

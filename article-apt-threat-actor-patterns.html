@@ -9,13 +9,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <title>State-Sponsored Threat Actor Patterns | Cyber Sec</title>
-<meta name="description" content="How nation-state operators differ from commodity criminals — initial access, living off the land, persistence, and long dwell time — and what it means for your defenses." />
+<meta name="description" content="How nation-state operators differ from commodity criminals — initial access, living off the land, persistence and dwell time — and what it means." />
 <meta name="author" content="Stephan Botes" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<link rel="canonical" href="https://cybersec.org.za/article-apt-threat-actor-patterns.html" />
-<link rel="alternate" hreflang="en" href="https://cybersec.org.za/article-apt-threat-actor-patterns.html" />
-<link rel="alternate" hreflang="en-ZA" href="https://cybersec.org.za/article-apt-threat-actor-patterns.html" />
-<link rel="alternate" hreflang="x-default" href="https://cybersec.org.za/article-apt-threat-actor-patterns.html" />
+<link rel="canonical" href="https://cybersec.org.za/article-apt-threat-actor-patterns" />
+<link rel="alternate" hreflang="en" href="https://cybersec.org.za/article-apt-threat-actor-patterns" />
+<link rel="alternate" hreflang="en-ZA" href="https://cybersec.org.za/article-apt-threat-actor-patterns" />
+<link rel="alternate" hreflang="x-default" href="https://cybersec.org.za/article-apt-threat-actor-patterns" />
 <link rel="alternate" type="application/atom+xml" title="Cyber Sec Articles Feed" href="https://cybersec.org.za/feed.xml" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/chakrapetch-600.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/chakrapetch-700.woff2" crossorigin />
@@ -35,24 +35,24 @@
       "@type": "ListItem",
       "position": 2,
       "name": "Resources",
-      "item": "https://cybersec.org.za/resources.html"
+      "item": "https://cybersec.org.za/resources"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "State-Sponsored Threat Actor Patterns",
-      "item": "https://cybersec.org.za/article-apt-threat-actor-patterns.html"
+      "item": "https://cybersec.org.za/article-apt-threat-actor-patterns"
     }
   ]
 }
 </script>
-<meta name="theme-color" content="#000000" />
+<meta name="theme-color" content="#08111f" />
 
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Cyber Sec" />
 <meta property="og:title" content="State-Sponsored Threat Actor Patterns" />
 <meta property="og:description" content="How nation-state operators differ from commodity criminals — initial access, living off the land, persistence, and long dwell time — and what it means for your defenses." />
-<meta property="og:url" content="https://cybersec.org.za/article-apt-threat-actor-patterns.html" />
+<meta property="og:url" content="https://cybersec.org.za/article-apt-threat-actor-patterns" />
 <meta property="article:published_time" content="2026-04-20T00:00:00+02:00" />
 <meta property="og:image" content="https://cybersec.org.za/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
@@ -73,7 +73,7 @@
 
 <!-- Self-hosted fonts: @font-face lives at the top of styles.css. -->
 
-<link rel="stylesheet" href="assets/styles.css?v=f09539e5" />
+<link rel="stylesheet" href="assets/styles.css?v=66781566" />
 
 <style>
   .article-meta{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.05em;color:var(--faint);margin:.9rem 0 0;text-transform:uppercase}
@@ -92,7 +92,7 @@
   "@graph": [
     {
       "@type": "BlogPosting",
-      "@id": "https://cybersec.org.za/article-apt-threat-actor-patterns.html#article",
+      "@id": "https://cybersec.org.za/article-apt-threat-actor-patterns#article",
       "headline": "State-Sponsored Threat Actor Patterns",
       "description": "How nation-state operators differ from commodity criminals — initial access, living off the land, persistence, and long dwell time — and what it means for your defenses.",
       "datePublished": "2026-04-20",
@@ -100,7 +100,7 @@
       "keywords": ["APT","state-sponsored","living off the land","MITRE ATT&CK","threat-informed defense"],
       "author": { "@type": "Person", "name": "Stephan Botes", "url": "https://cybersec.org.za/" },
       "publisher": { "@id": "https://cybersec.org.za/#org" },
-      "mainEntityOfPage": "https://cybersec.org.za/article-apt-threat-actor-patterns.html"
+      "mainEntityOfPage": "https://cybersec.org.za/article-apt-threat-actor-patterns"
     },
     {
       "@type": "Organization",
@@ -113,51 +113,55 @@
 </script>
 </head>
 
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="grain" aria-hidden="true"></div>
 <div class="bg-grid" aria-hidden="true"></div>
-<div class="scanlines" aria-hidden="true"></div>
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-<header class="site-header" id="top">
+<header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="Cyber Sec, home">
-      <span class="brand-mark" aria-hidden="true">
-        <canvas id="globe-canvas" width="60" height="60" aria-hidden="true"></canvas>
-      </span>
+    <a class="brand" href="/" aria-label="Cyber Sec, home">
+      <span class="brand-mark" aria-hidden="true"><canvas id="globe-canvas" width="44" height="44"></canvas></span>
       <span class="brand-text">CYBER<i>SEC</i></span>
     </a>
-
     <nav class="nav" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="store.html">Store</a>
-      <a href="tools.html">Tools</a>
-      <a href="about.html">About</a>
-      <a href="resources.html" aria-current="page">Resources</a>
-      <a href="research.html">Research</a>
-      <a href="learning.html">Learning</a>
-      <a href="facts.html">Facts</a>
-      <a class="nav-cta" href="contact.html">Contact</a>
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/store">Store</a>
+      <a href="/tools">Tools</a>
+      <a href="/about">About</a>
+      <a href="/resources" aria-current="location">Resources</a>
+      <a href="/research">Research</a>
+      <a href="/learning">Learning</a>
+      <a href="/facts">Facts</a>
+      <a href="/contact" class="nav-cta">Get in touch</a>
     </nav>
-
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="mobile-nav" id="mobile-nav" hidden>
-    <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="store.html">Store</a>
-    <a href="tools.html">Tools</a>
-    <a href="about.html">About</a>
-    <a href="resources.html" aria-current="page">Resources</a>
-    <a href="research.html">Research</a>
-    <a href="learning.html">Learning</a>
-    <a href="facts.html">Facts</a>
-    <a href="contact.html">Contact</a>
+    <div class="header-actions">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="/article-apt-threat-actor-patterns" hreflang="en" aria-label="English" aria-current="true">EN</a>
+        <a href="/af/resources" hreflang="af" aria-label="Afrikaans (Resources overview)" title="Afrikaans (Resources overview)">AF</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary class="nav-toggle" aria-controls="mobile-nav">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          <span class="sr-only">Primary menu</span>
+        </summary>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Primary">
+          <div class="wrap mobile-nav-inner">
+            <a href="/">Home</a>
+            <a href="/services">Services</a>
+            <a href="/store">Store</a>
+            <a href="/tools">Tools</a>
+            <a href="/about">About</a>
+            <a href="/resources" aria-current="location">Resources</a>
+            <a href="/research">Research</a>
+            <a href="/learning">Learning</a>
+            <a href="/facts">Facts</a>
+            <a href="/contact" class="nav-cta">Get in touch</a>
+          </div>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 
@@ -211,8 +215,8 @@
       <p>The difference between an organisation that detects a state-sponsored intrusion and one that reads about it later is rarely budget. It is whether the defence was built around how these actors actually operate, and validated under pressure rather than assumed on paper.</p>
 
       <div class="article-foot">
-        <a class="btn btn-primary" href="contact.html">Validate your defenses against real TTPs <span aria-hidden="true">&rarr;</span></a>
-        <a class="article-back" href="resources.html">&larr; Back to resources</a>
+        <a class="btn btn-primary" href="/contact">Validate your defenses against real TTPs <span aria-hidden="true">&rarr;</span></a>
+        <a class="article-back" href="/resources">&larr; Back to resources</a>
       </div>
     </div>
   </section>
@@ -224,19 +228,19 @@
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <span class="brand-text">CYBER<i>SEC</i></span>
-      <p>Custom pentesting tooling · vulnerability research · code &amp; OSS audits · vendor testing · detection engineering. Remote &amp; on-site.</p>
+      <p>Code auditing and hardening, vulnerability research, vendor testing and detection engineering.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="store.html">Store</a>
-      <a href="tools.html">Tools</a>
-      <a href="about.html">About</a>
-      <a href="resources.html">Resources</a>
-      <a href="research.html">Research</a>
-      <a href="learning.html">Learning</a>
-      <a href="facts.html">Facts</a>
-      <a href="contact.html">Contact</a>
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/store">Store</a>
+      <a href="/tools">Tools</a>
+      <a href="/about">About</a>
+      <a href="/resources">Resources</a>
+      <a href="/research">Research</a>
+      <a href="/learning">Learning</a>
+      <a href="/facts">Facts</a>
+      <a href="/contact">Contact</a>
     </nav>
     <div class="footer-meta">
       <a href="mailto:stephanbotesIT@proton.me">stephanbotesIT@proton.me</a>
@@ -248,6 +252,6 @@
 
 <a class="to-top" href="#top" aria-label="Back to top">&uarr;</a>
 
-<script src="assets/main.js?v=e9de9559" defer></script>
+<script src="assets/main.js?v=eeefd7b5" defer></script>
 </body>
 </html>

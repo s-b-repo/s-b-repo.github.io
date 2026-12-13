@@ -9,7 +9,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <title>Cyber Sec | Kode-ouditering, Verharding &amp; Pentoetsinstrumente</title>
-<meta name="description" content="Kode-ouditering en stelselverharding, doelgemaakte pentoetsinstrumente, kwesbaarheidsnavorsing en ontginningsontwikkeling, oopbron-oudits, verskaffer-produktoetsing, en opsporingsingenieurswese. Cyber Sec — bewysgebaseerde verslagdoening en vaste-omvang opdragte." />
+<meta name="description" content="Kode- en oopbron-oudits, verskaffer-produktoetsing, kwesbaarheidsnavorsing en opsporingsingenieurswese in Suid-Afrika. Bewysgebaseerd, vaste omvang." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://cybersec.org.za/af/" />
 <link rel="alternate" hreflang="en" href="https://cybersec.org.za/" />
@@ -20,7 +20,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakrapetch-600.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakrapetch-700.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibmplexsans-var.woff2" crossorigin />
-<meta name="theme-color" content="#000000" />
+<meta name="theme-color" content="#08111f" />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
@@ -48,7 +48,7 @@
 
 <!-- Self-hosted fonts: @font-face lives at the top of styles.css. -->
 
-<link rel="stylesheet" href="/assets/styles.css?v=f09539e5" />
+<link rel="stylesheet" href="/assets/styles.css?v=66781566" />
 
 <!-- Structured data: Organization + ProfessionalService + WebSite + FAQ (Afrikaans edition) -->
 <script type="application/ld+json">
@@ -148,55 +148,57 @@
 </script>
 </head>
 
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Slaan oor na inhoud</a>
 
-<div class="grain" aria-hidden="true"></div>
 <div class="bg-grid" aria-hidden="true"></div>
-<div class="scanlines" aria-hidden="true"></div>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <!-- ───────────────────────── header ───────────────────────── -->
-<header class="site-header" id="top">
+<header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/af/" aria-label="Cyber Sec, tuis">
-      <span class="brand-mark" aria-hidden="true">
-        <canvas id="globe-canvas" width="60" height="60" aria-hidden="true"></canvas>
-      </span>
+      <span class="brand-mark" aria-hidden="true"><canvas id="globe-canvas" width="44" height="44"></canvas></span>
       <span class="brand-text">CYBER<i>SEC</i></span>
     </a>
-
-    <nav class="nav" aria-label="Primêr">
-      <a href="/af/">Tuis</a>
-      <a href="/af/services.html">Dienste</a>
-      <a href="/store.html">Winkel</a>
-      <a href="/about.html">Oor ons</a>
-      <a href="/resources.html">Hulpbronne</a>
-      <a href="/research.html">Navorsing</a>
-      <a href="/learning.html">Leer</a>
-      <a href="/facts.html">Feite</a>
-      <a class="nav-cta" href="/af/contact.html">Kom in kontak</a>
+    <nav class="nav" aria-label="Hoofkieslys">
+      <a href="/af/" aria-current="page">Tuis</a>
+      <a href="/af/services">Dienste</a>
+      <a href="/af/store">Winkel</a>
+      <a href="/af/tools">Gereedskap</a>
+      <a href="/af/about">Oor ons</a>
+      <a href="/af/resources">Hulpbronne</a>
+      <a href="/af/research">Navorsing</a>
+      <a href="/af/learning">Leer</a>
+      <a href="/af/facts">Feite</a>
+      <a href="/af/contact" class="nav-cta">Kom in kontak</a>
     </nav>
-
-    <div class="lang-switch" aria-label="Taal / Language">
-      <a href="/" hreflang="en">EN</a>
-      <a href="/af/" hreflang="af" aria-current="true">AF</a>
+    <div class="header-actions">
+      <nav class="lang-switch" aria-label="Taal">
+        <a href="/" hreflang="en" aria-label="English">EN</a>
+        <a href="/af/" hreflang="af" aria-label="Afrikaans" aria-current="true">AF</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary class="nav-toggle" aria-controls="mobile-nav">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          <span class="sr-only">Hoofkieslys</span>
+        </summary>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Hoofkieslys">
+          <div class="wrap mobile-nav-inner">
+            <a href="/af/" aria-current="page">Tuis</a>
+            <a href="/af/services">Dienste</a>
+            <a href="/af/store">Winkel</a>
+            <a href="/af/tools">Gereedskap</a>
+            <a href="/af/about">Oor ons</a>
+            <a href="/af/resources">Hulpbronne</a>
+            <a href="/af/research">Navorsing</a>
+            <a href="/af/learning">Leer</a>
+            <a href="/af/facts">Feite</a>
+            <a href="/af/contact" class="nav-cta">Kom in kontak</a>
+          </div>
+        </nav>
+      </details>
     </div>
-
-    <button class="nav-toggle" aria-label="Maak kieslys oop" aria-expanded="false" aria-controls="mobile-nav">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="mobile-nav" id="mobile-nav" hidden>
-    <a href="/af/">Tuis</a>
-    <a href="/af/services.html">Dienste</a>
-    <a href="/store.html">Winkel</a>
-    <a href="/about.html">Oor ons</a>
-    <a href="/resources.html">Hulpbronne</a>
-    <a href="/research.html">Navorsing</a>
-    <a href="/learning.html">Leer</a>
-    <a href="/facts.html">Feite</a>
-    <a href="/af/contact.html">Kom in kontak</a>
   </div>
 </header>
 
@@ -207,12 +209,11 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow reveal"><span class="blip"></span> Onderneming-kubersekuriteit &amp; Risikobestuur</p>
-        <h1 class="reveal glitch" data-text="Verdedig jou onderneming.
-Voorspel voor die inbraak.">Verdedig jou onderneming.<br><span class="hl">Voorspel voor die inbraak.</span></h1>
+        <h1 class="reveal">Verdedig jou onderneming.<br><span class="hl">Voorspel voor die inbraak.</span></h1>
         <p class="lede reveal"><strong>Cyber Sec</strong> lewer kode-ouditering en stelselverharding, doelgemaakte pentoetsinstrumente, kwesbaarheidsnavorsing en ontginningsontwikkeling, oopbron-oudits, verskaffer-produktoetsing, en opsporingsingenieurswese vir organisasies wat nie kompromie kan bekostig nie. Ons werk met presisie, diskresie, en 'n enkele fokus: bewys waar jy blootgestel is, en help jou dan om dit toe te maak.</p>
         <div class="hero-cta reveal">
-          <a class="btn btn-primary" href="/af/contact.html">Versoek 'n konsultasie <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="/af/services.html">Verken dienste</a>
+          <a class="btn btn-primary" href="/af/contact">Versoek 'n konsultasie <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/af/services">Verken dienste</a>
         </div>
         <ul class="hero-stats reveal" aria-label="Met 'n oogopslag">
           <li><b>156+</b><span>kwesbaarhede ontdek</span></li>
@@ -225,12 +226,12 @@ Voorspel voor die inbraak.">Verdedig jou onderneming.<br><span class="hl">Voorsp
       <div class="hero-term reveal" aria-hidden="true">
         <div class="term-bar"><span></span><span></span><span></span><i>cybersec@enterprise:~</i></div>
         <pre class="term-body"><code><span class="c-dim">$</span> <span class="c-acc">cat ./vermoens.txt</span>
-<span class="type" data-type="[+] Kode-ouditering &amp; Verharding — Lyn-vlak Hersiening · Veilige Grondlyne
+<span>[+] Kode-ouditering &amp; Verharding — Lyn-vlak Hersiening · Veilige Grondlyne
 [+] Doelgemaakte Pentoetsinstrumente &amp; Ontginningsontwikkeling
 [+] Kwesbaarheidsnavorsing &amp; Nul-dag Openbaarmaking
 [+] Oopbron-oudits  ·  Verskaffer-produktoetsing
 [+] Opsporingsingenieurswese &amp; SOC-opbou
-[+] Truontwerp &amp; Protokol-analise"></span><span class="cursor">█</span>
+[+] Truontwerp &amp; Protokol-analise</span><span class="cursor">█</span>
 <span class="c-dim">$</span> <span class="c-acc">./engage --scope gemagtig --report bewysgebaseerd</span>
 <span class="c-ok">[ok]</span> gereed wanneer jy is.</code></pre>
       </div>
@@ -313,7 +314,7 @@ Voorspel voor die inbraak.">Verdedig jou onderneming.<br><span class="hl">Voorsp
       </div>
 
       <div class="tools-foot reveal">
-        <a class="btn btn-ghost" href="/af/services.html">Bekyk alle dienste <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/af/services">Bekyk alle dienste <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -398,7 +399,7 @@ Voorspel voor die inbraak.">Verdedig jou onderneming.<br><span class="hl">Voorsp
       </article>
 
       <div class="tools-foot reveal">
-        <a class="btn btn-ghost" href="/af/contact.html">Bespreek 'n opdrag <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/af/contact">Bespreek 'n opdrag <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -463,7 +464,7 @@ Voorspel voor die inbraak.">Verdedig jou onderneming.<br><span class="hl">Voorsp
       </div>
 
       <div class="tools-foot reveal">
-        <a class="btn btn-ghost" href="/store.html">Blaai deur die winkel <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/af/store">Blaai deur die winkel <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -520,7 +521,7 @@ Voorspel voor die inbraak.">Verdedig jou onderneming.<br><span class="hl">Voorsp
       </header>
 
       <div class="reveal" style="margin-top:2rem">
-        <a class="btn btn-primary" href="/af/contact.html" style="margin-bottom:1.2rem">Versoek 'n konsultasie <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="/af/contact" style="margin-bottom:1.2rem">Versoek 'n konsultasie <span aria-hidden="true">→</span></a>
       </div>
 
       <div class="reveal">
@@ -541,18 +542,19 @@ Voorspel voor die inbraak.">Verdedig jou onderneming.<br><span class="hl">Voorsp
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <span class="brand-text">CYBER<i>SEC</i></span>
-       <p>Kode-ouditering &amp; verharding · doelgemaakte pentoetsinstrumente · kwesbaarheidsnavorsing · oopbron-oudits · verskaffertoetsing · opsporingsingenieurswese. Afstand &amp; op-terrein.</p>
+      <p>Kode-oudits en verharding, kwesbaarheidsnavorsing, verskaffertoetsing en opsporingsingenieurswese.</p>
     </div>
     <nav class="footer-nav" aria-label="Voetskrif">
       <a href="/af/">Tuis</a>
-      <a href="/af/services.html">Dienste</a>
-      <a href="/store.html">Winkel</a>
-      <a href="/about.html">Oor ons</a>
-      <a href="/resources.html">Hulpbronne</a>
-      <a href="/research.html">Navorsing</a>
-      <a href="/learning.html">Leer</a>
-      <a href="/facts.html">Feite</a>
-      <a href="/af/contact.html">Kontak</a>
+      <a href="/af/services">Dienste</a>
+      <a href="/af/store">Winkel</a>
+      <a href="/af/tools">Gereedskap</a>
+      <a href="/af/about">Oor ons</a>
+      <a href="/af/resources">Hulpbronne</a>
+      <a href="/af/research">Navorsing</a>
+      <a href="/af/learning">Leer</a>
+      <a href="/af/facts">Feite</a>
+      <a href="/af/contact">Kontak</a>
     </nav>
     <div class="footer-meta">
       <a href="mailto:stephanbotesIT@proton.me">stephanbotesIT@proton.me</a>
@@ -564,6 +566,6 @@ Voorspel voor die inbraak.">Verdedig jou onderneming.<br><span class="hl">Voorsp
 
 <a class="to-top" href="#top" aria-label="Terug na bo">↑</a>
 
-<script src="/assets/main.js?v=e9de9559" defer></script>
+<script src="/assets/main.js?v=eeefd7b5" defer></script>
 </body>
 </html>

@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://cybersec.org.za/feed.xml</loc>
-    <lastmod>2026-08-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://cybersec.org.za/</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -19,67 +13,73 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/af/services.html</loc>
+    <loc>https://cybersec.org.za/af/services</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/af/contact.html</loc>
+    <loc>https://cybersec.org.za/af/contact</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/services.html</loc>
+    <loc>https://cybersec.org.za/services</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/store.html</loc>
+    <loc>https://cybersec.org.za/code-security-audit</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cybersec.org.za/store</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/tools.html</loc>
+    <loc>https://cybersec.org.za/tools</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/about.html</loc>
+    <loc>https://cybersec.org.za/about</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/contact.html</loc>
+    <loc>https://cybersec.org.za/contact</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/resources.html</loc>
+    <loc>https://cybersec.org.za/resources</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/research.html</loc>
-    <lastmod>2026-08-20</lastmod>
+    <loc>https://cybersec.org.za/research</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/research-dcr-bounded-attention.html</loc>
+    <loc>https://cybersec.org.za/research-dcr-bounded-attention</loc>
     <lastmod>2026-08-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/research-double-totp-passwordless.html</loc>
+    <loc>https://cybersec.org.za/research-double-totp-passwordless</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
@@ -97,177 +97,199 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/learning.html</loc>
+    <loc>https://cybersec.org.za/learning</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/facts.html</loc>
+    <loc>https://cybersec.org.za/facts</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/article-rust-offensive-tooling.html</loc>
+    <loc>https://cybersec.org.za/article-rust-offensive-tooling</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/article-reverse-engineering-vpn.html</loc>
+    <loc>https://cybersec.org.za/article-reverse-engineering-vpn</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/article-2026-security-landscape.html</loc>
+    <loc>https://cybersec.org.za/article-2026-security-landscape</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/article-beyond-the-scanner.html</loc>
+    <loc>https://cybersec.org.za/article-beyond-the-scanner</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/article-compliance-to-security.html</loc>
+    <loc>https://cybersec.org.za/article-compliance-to-security</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/article-red-team-playbook.html</loc>
+    <loc>https://cybersec.org.za/article-red-team-playbook</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/article-detection-engineering-program.html</loc>
+    <loc>https://cybersec.org.za/article-detection-engineering-program</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/article-supply-chain-assessment.html</loc>
+    <loc>https://cybersec.org.za/article-supply-chain-assessment</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/article-ir-tabletop-exercises.html</loc>
+    <loc>https://cybersec.org.za/article-ir-tabletop-exercises</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/article-ransomware-healthcare.html</loc>
+    <loc>https://cybersec.org.za/article-ransomware-healthcare</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/article-critical-cve-triage.html</loc>
+    <loc>https://cybersec.org.za/article-critical-cve-triage</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/article-apt-threat-actor-patterns.html</loc>
+    <loc>https://cybersec.org.za/article-apt-threat-actor-patterns</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/article-passwordless-double-totp.html</loc>
+    <loc>https://cybersec.org.za/article-passwordless-double-totp</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/store-openhack.html</loc>
+    <loc>https://cybersec.org.za/store-openhack</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/store-peregrine.html</loc>
+    <loc>https://cybersec.org.za/store-peregrine</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/store-onlyoffice-mcp.html</loc>
+    <loc>https://cybersec.org.za/store-onlyoffice-mcp</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/store-arcticfox-c3.html</loc>
+    <loc>https://cybersec.org.za/store-arcticfox-c3</loc>
     <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/store-rustsploit.html</loc>
+    <loc>https://cybersec.org.za/store-rustsploit</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/store-rustforce.html</loc>
+    <loc>https://cybersec.org.za/store-rustforce</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/store-recon-toolkit.html</loc>
+    <loc>https://cybersec.org.za/store-recon-toolkit</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/store-cau.html</loc>
+    <loc>https://cybersec.org.za/store-cau</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/store-elastacat.html</loc>
+    <loc>https://cybersec.org.za/store-elastacat</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/store-wazuh-installer.html</loc>
+    <loc>https://cybersec.org.za/store-wazuh-installer</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/store-p2soc.html</loc>
+    <loc>https://cybersec.org.za/store-p2soc</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/store-advanced-shodan.html</loc>
-    <lastmod>2026-11-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://cybersec.org.za/store-cardsz.html</loc>
+    <loc>https://cybersec.org.za/store-advanced-shodan</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cybersec.org.za/store-hardening-guides.html</loc>
+    <loc>https://cybersec.org.za/store-cardsz</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://cybersec.org.za/store-hardening-guides</loc>
+    <lastmod>2026-11-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- af-editions:start -->
+  <url><loc>https://cybersec.org.za/af/store</loc></url>
+  <url><loc>https://cybersec.org.za/af/tools</loc></url>
+  <url><loc>https://cybersec.org.za/af/about</loc></url>
+  <url><loc>https://cybersec.org.za/af/resources</loc></url>
+  <url>
+    <loc>https://cybersec.org.za/af/research</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url><loc>https://cybersec.org.za/af/learning</loc></url>
+  <url><loc>https://cybersec.org.za/af/facts</loc></url>
+  <!-- af-editions:end -->
+  <!-- published-research:start -->
+  <url>
+    <loc>https://cybersec.org.za/research-peregrine</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://cybersec.org.za/papers/peregrine.pdf</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <!-- published-research:end -->
 </urlset>

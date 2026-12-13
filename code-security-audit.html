@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- GitHub Pages cannot set response headers; these are the meta equivalents. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://api.web3forms.com https://cloudflareinsights.com; form-action 'self' https://formspree.io https://api.web3forms.com; base-uri 'none'; object-src 'none'; upgrade-insecure-requests" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
+<title>Source Code Security Audit South Africa | Cyber Sec</title>
+<meta name="description" content="Manual source code security audits in South Africa — a human reads your code line by line for logic, auth, injection and crypto flaws SAST misses. Fixed quote." />
+<meta name="author" content="Cyber Sec" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://cybersec.org.za/code-security-audit" />
+<link rel="alternate" hreflang="en" href="https://cybersec.org.za/code-security-audit" />
+<link rel="alternate" hreflang="en-ZA" href="https://cybersec.org.za/code-security-audit" />
+<link rel="alternate" hreflang="x-default" href="https://cybersec.org.za/code-security-audit" />
+<link rel="alternate" type="application/atom+xml" title="Cyber Sec Articles Feed" href="https://cybersec.org.za/feed.xml" />
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakrapetch-600.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakrapetch-700.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibmplexsans-var.woff2" crossorigin />
+<meta name="theme-color" content="#08111f" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Cyber Sec" />
+<meta property="og:title" content="Source Code Security Audit South Africa | Cyber Sec" />
+<meta property="og:description" content="Manual source code security audits in South Africa — a human reads your code line by line for logic, auth, injection and crypto flaws SAST misses. Fixed quote." />
+<meta property="og:url" content="https://cybersec.org.za/code-security-audit" />
+<meta property="og:image" content="https://cybersec.org.za/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Cyber Sec — Source Code Security Audits" />
+<meta property="og:locale" content="en_ZA" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Source Code Security Audit South Africa | Cyber Sec" />
+<meta name="twitter:description" content="Manual source code security audits in South Africa — a human reads your code line by line for the flaws automated scanners miss. Fixed quote." />
+<meta name="twitter:image" content="https://cybersec.org.za/assets/og-image.png" />
+
+<!-- Icons -->
+<link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
+<link rel="stylesheet" href="/assets/styles.css?v=66781566" />
+
+<!-- Structured data: Service + Breadcrumb + FAQ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://cybersec.org.za/code-security-audit#service",
+      "name": "Source Code Security Audit",
+      "serviceType": "Source Code Security Audit",
+      "provider": { "@id": "https://cybersec.org.za/#org" },
+      "areaServed": [{ "@type": "Country", "name": "South Africa" }, "Worldwide"],
+      "description": "Manual, line-level source code security review: a human reads the code for logic flaws, authentication and authorization bypasses, injection, unsafe cryptography and supply-chain risk, with reproducible evidence and retesting after fixes.",
+      "url": "https://cybersec.org.za/code-security-audit",
+      "offers": {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Source Code Security Audit",
+          "description": "Line-level findings with severity, impact and remediation; a redacted sample on request; and a free retest after your team applies the fixes."
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://cybersec.org.za/code-security-audit#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cybersec.org.za/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://cybersec.org.za/services" },
+        { "@type": "ListItem", "position": 3, "name": "Source Code Security Audit", "item": "https://cybersec.org.za/code-security-audit" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://cybersec.org.za/code-security-audit#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do you need access to our source code?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. A source code audit is white-box by definition — we read the code. Read-only repository access is enough, and we work under a written NDA and rules of engagement before any access is granted." }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a source code audit take?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on size, language and sensitivity — most audits run one to three weeks. We scope the exact effort against your repository and give you a fixed quote before starting." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why pay for a manual audit when we already run a SAST scanner?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A scanner matches patterns it was taught. It cannot reason about your business logic, authorization model or how small issues chain into a critical one. A manual audit finds the flaws that have no signature, and proves them." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you retest after we fix the findings?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Retesting is included — once your team ships the fixes, we verify each finding is resolved and that the change did not open anything new." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- ───────────────────────── header ───────────────────────── -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Cyber Sec, home">
+      <span class="brand-mark" aria-hidden="true"><canvas id="globe-canvas" width="44" height="44"></canvas></span>
+      <span class="brand-text">CYBER<i>SEC</i></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/store">Store</a>
+      <a href="/tools">Tools</a>
+      <a href="/about">About</a>
+      <a href="/resources">Resources</a>
+      <a href="/research">Research</a>
+      <a href="/learning">Learning</a>
+      <a href="/facts">Facts</a>
+      <a href="/contact" class="nav-cta">Get in touch</a>
+    </nav>
+    <div class="header-actions">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="/code-security-audit" hreflang="en" aria-label="English" aria-current="true">EN</a>
+        <a href="/af/" hreflang="af" aria-label="Afrikaans (Home overview)" title="Afrikaans (Home overview)">AF</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary class="nav-toggle" aria-controls="mobile-nav">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          <span class="sr-only">Primary menu</span>
+        </summary>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Primary">
+          <div class="wrap mobile-nav-inner">
+            <a href="/">Home</a>
+            <a href="/services">Services</a>
+            <a href="/store">Store</a>
+            <a href="/tools">Tools</a>
+            <a href="/about">About</a>
+            <a href="/resources">Resources</a>
+            <a href="/research">Research</a>
+            <a href="/learning">Learning</a>
+            <a href="/facts">Facts</a>
+            <a href="/contact" class="nav-cta">Get in touch</a>
+          </div>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <article>
+
+  <!-- ───────────────────────── hero ───────────────────────── -->
+  <section class="page-hero">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li aria-current="page">Source code security audit</li>
+        </ol>
+      </nav>
+      <p class="kicker reveal">// services · source code audit</p>
+      <h1 class="reveal">Manual Source Code Security Audits</h1>
+      <p class="page-sub reveal">A South African security practice that reads your code the way an attacker would — line by line, by hand — for the logic, authorization, injection and cryptography flaws that automated scanners never surface. Evidence-based findings, a fixed quote, and a free retest after you fix.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-primary" href="/contact">Scope an audit <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="/article-beyond-the-scanner">Why manual beats the scanner</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── trust bar ───────────────────────── -->
+  <section class="trust" aria-label="Engagement model">
+    <div class="wrap trust-inner">
+      <span class="trust-label">How we engage</span>
+      <ul>
+        <li>Authorized &amp; scoped in writing</li>
+        <li>White-box, read-only access</li>
+        <li>Evidence for every finding</li>
+        <li>Retesting included</li>
+        <li>Remote &amp; on-site</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="wrap">
+      <h2 class="reveal">Read the code, not just the scanner output</h2>
+      <p>Most "code review" in a security report is a scanner run and a screenshot. A source code security audit is different work: an experienced engineer reads your code, builds a model of how it is meant to behave, and then looks for every way that model breaks. That is where the findings that end up mattering actually live — in the business logic, the authorization checks, the trust boundaries and the quiet assumptions no tool was told to question. We explain the gap in detail in <a href="/article-beyond-the-scanner">Beyond the Scanner</a>; this page is what we do about it.</p>
+      <p>The result is not a list of linter warnings. It is a ranked set of real, reproducible security issues, each with the exact code path, the impact in plain language, and a concrete fix your developers can apply.</p>
+
+      <h2 class="reveal">Manual audit vs. automated SAST</h2>
+      <p>We are not against automation — we run static analysis on every engagement to cover breadth. But a scanner and a human are good at different things, and only one of them reads for intent.</p>
+      <div class="table-scroll reveal">
+        <table>
+          <thead>
+            <tr><th>Dimension</th><th>Automated SAST</th><th>Manual audit</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Breadth / speed</td><td>Thousands of files in minutes</td><td>Deliberate, focused on risk</td></tr>
+            <tr><td>Business-logic flaws</td><td>Blind — no model of intent</td><td>Core strength</td></tr>
+            <tr><td>Auth / access-control bypass</td><td>Rarely, by luck</td><td>Reasoned through roles and state</td></tr>
+            <tr><td>Chaining low issues into critical</td><td>No</td><td>Yes — the way an attacker would</td></tr>
+            <tr><td>False positives</td><td>Many; needs triage</td><td>Verified before it reaches you</td></tr>
+            <tr><td>Novel / signature-less bugs</td><td>Invisible</td><td>Findable</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="reveal">Languages and stacks we audit</h2>
+      <p>We audit the languages we also build production tooling in, so the review is grounded in how the code actually runs — not a checklist read at arm's length.</p>
+      <ul>
+        <li><strong>Systems &amp; backend:</strong> Rust, Go, C and C++, Python</li>
+        <li><strong>Web &amp; application:</strong> JavaScript and TypeScript, Node, PHP, Java</li>
+        <li><strong>Interfaces &amp; infrastructure:</strong> SQL and ORM layers, REST and gRPC APIs, shell and CI/CD pipelines, Dockerfiles and infrastructure-as-code</li>
+      </ul>
+      <p>If your stack is not listed, ask — we would rather tell you honestly whether we are the right reviewers than stretch past our depth.</p>
+
+      <h2 class="reveal">What we look for</h2>
+      <p>Findings are mapped to CWE and aligned to the OWASP ASVS so they slot into whatever framework you already report against:</p>
+      <ul>
+        <li><strong>Injection</strong> — SQL, command, template, deserialization and path traversal</li>
+        <li><strong>Authentication &amp; session</strong> — weak flows, token handling, fixation and reset abuse</li>
+        <li><strong>Authorization</strong> — broken access control, IDOR, privilege escalation and multi-tenant leakage</li>
+        <li><strong>Cryptography</strong> — weak primitives, hard-coded keys and secrets, bad randomness, misused libraries</li>
+        <li><strong>Business logic</strong> — workflow abuse, race conditions, and state the design never anticipated</li>
+        <li><strong>Supply chain</strong> — vulnerable and unvetted dependencies, provenance and build-integrity gaps</li>
+      </ul>
+
+      <h2 class="reveal">A finding, redacted</h2>
+      <p>Representative of what lands in a report — illustrative, not a specific client:</p>
+      <article class="card reveal">
+        <p><strong>HIGH · Broken object-level authorization (IDOR)</strong> — CWE-639 · ASVS 4.2.1</p>
+        <pre><code>GET /api/v2/invoices/{id}
+// controller loads the invoice by id, then renders it —
+// no check that the invoice belongs to the authenticated org
+const invoice = await db.invoice.find(req.params.id);   // &lt;-- missing tenant scope
+return res.json(invoice);</code></pre>
+        <p><strong>Impact.</strong> Any authenticated customer can enumerate <code>id</code> and read every other tenant's invoices — names, amounts, banking references. A single-line omission, invisible to the scanner, that a human finds by asking "whose data is this?"</p>
+        <p><strong>Fix.</strong> Scope the query to the caller's organisation (<code>where id = ? AND org_id = ?</code>) and add an authorization test for cross-tenant access to the suite.</p>
+      </article>
+
+      <h2 class="reveal">What you receive</h2>
+      <ul>
+        <li>A findings report ranked by real business risk, not raw tool severity</li>
+        <li>For each finding: the exact code path, a reproducible demonstration, impact in plain language, and a concrete remediation</li>
+        <li>A short executive summary your board or client can read, and a technical section your developers can act on</li>
+        <li>A live walkthrough with your engineering team</li>
+        <li>A free retest after remediation, confirming each fix holds</li>
+      </ul>
+
+      <h2 class="reveal">How an audit runs</h2>
+      <ul>
+        <li><strong>Scope.</strong> We agree the repositories, languages, depth and timeline in writing, and give you a fixed quote.</li>
+        <li><strong>Understand.</strong> We map the architecture, trust boundaries and the paths where untrusted data enters.</li>
+        <li><strong>Review.</strong> We read the code by hand, guided by static analysis for breadth, and verify every candidate issue.</li>
+        <li><strong>Prove.</strong> Each confirmed finding gets a reproducible demonstration — no "potential" issues padding the count.</li>
+        <li><strong>Report &amp; retest.</strong> You get the report and a walkthrough; after you fix, we retest and confirm.</li>
+      </ul>
+
+      <h2 class="reveal">POPIA and secure code</h2>
+      <p>Section 19 of POPIA requires "appropriate, reasonable technical and organisational measures" to secure personal information. For anyone building or operating software that touches South African personal data, a manual code audit is one of the most direct ways to show that the measures are real and tested — not assumed. Our reports are written so the evidence maps cleanly onto that obligation, and onto the dependency and supply-chain risk we cover in our <a href="/article-supply-chain-assessment">supply-chain assessment</a> method and <a href="/services">open-source audits</a>.</p>
+
+      <!-- ───────────────────────── FAQ ───────────────────────── -->
+      <h2 class="reveal" id="faq-h">Frequently asked questions</h2>
+      <div class="faq-list">
+        <details class="card faq reveal">
+          <summary>Do you need access to our source code?</summary>
+          <p>Yes — a source code audit is white-box by definition; we read the code. Read-only repository access is enough, and we work under a written NDA and rules of engagement before any access is granted.</p>
+        </details>
+        <details class="card faq reveal">
+          <summary>How long does an audit take?</summary>
+          <p>It depends on size, language and sensitivity — most audits run one to three weeks. We scope the exact effort against your repository and give you a fixed quote before starting.</p>
+        </details>
+        <details class="card faq reveal">
+          <summary>Why pay for a manual audit when we run a SAST scanner?</summary>
+          <p>A scanner matches patterns it was taught. It cannot reason about your business logic or authorization model, or see how small issues chain into a critical one. A manual audit finds the flaws that have no signature — and proves them.</p>
+        </details>
+        <details class="card faq reveal">
+          <summary>Do you retest after we fix the findings?</summary>
+          <p>Yes. Retesting is included — once your team ships the fixes, we verify each finding is resolved and that the change did not open anything new.</p>
+        </details>
+        <details class="card faq reveal">
+          <summary>What does it cost?</summary>
+          <p>Every codebase is different, so we quote a fixed price after a short scoping call rather than quoting blind. You will know the number before any work — or any access — begins.</p>
+        </details>
+        <details class="card faq reveal">
+          <summary>Can you audit our open-source dependencies too?</summary>
+          <p>Yes — dependency and supply-chain review is part of how we work, and we also run standalone open-source and vendor product audits. See our <a href="/services">services</a> for the full set.</p>
+        </details>
+      </div>
+
+      <div class="article-foot">
+        <a class="btn btn-primary" href="/contact">Scope a source code audit <span aria-hidden="true">&rarr;</span></a>
+        <a class="article-back" href="/services">&larr; All services</a>
+      </div>
+    </div>
+  </section>
+
+  </article>
+</main>
+
+<!-- ───────────────────────── footer ───────────────────────── -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-text">CYBER<i>SEC</i></span>
+      <p>Code auditing and hardening, vulnerability research, vendor testing and detection engineering.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/store">Store</a>
+      <a href="/tools">Tools</a>
+      <a href="/about">About</a>
+      <a href="/resources">Resources</a>
+      <a href="/research">Research</a>
+      <a href="/learning">Learning</a>
+      <a href="/facts">Facts</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="footer-meta">
+      <a href="mailto:stephanbotesIT@proton.me">stephanbotesIT@proton.me</a>
+      <a href="/.well-known/security.txt">security.txt</a>
+      <span>&copy; <span id="year">2026</span> Cyber Sec. Authorized testing only.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" aria-label="Back to top">&uarr;</a>
+
+<script src="/assets/main.js?v=eeefd7b5" defer></script>
+</body>
+</html>

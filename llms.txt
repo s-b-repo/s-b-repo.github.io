@@ -6,70 +6,82 @@ Cyber Sec is run by Stephan Botes and operates remotely and on-site, worldwide. 
 
 ## Services
 
-- [Code Auditing & Hardening](https://cybersec.org.za/services.html#code-auditing-and-hardening): Manual, line-level security source review with severity, impact and remediation, plus system and infrastructure hardening and secure baselines.
-- [Custom Pentesting Tools](https://cybersec.org.za/services.html#pentesting-tools): Bespoke offensive tooling, exploit chains and C2 in Rust, Go, C and Python; you keep the source.
-- [Vulnerability Research & Exploit Development](https://cybersec.org.za/services.html#vuln-research): Zero-day discovery, reverse engineering, protocol analysis, reproducible proof-of-concept exploits.
-- [Open-Source Security Audits](https://cybersec.org.za/services.html#oss-audits): Dependency and supply-chain review of the open-source software you rely on.
-- [Vendor Product Security Testing](https://cybersec.org.za/services.html#vendor-testing): Independent black-box / white-box product assessment for procurement go/no-go decisions.
-- [Detection Engineering & SOC Build-out](https://cybersec.org.za/services.html#detection-engineering): Wazuh/Elastic SIEM, log-ingestion pipelines and DFIR automation — built, documented and handed over.
+- [Code Auditing & Hardening](https://cybersec.org.za/services#code-auditing-and-hardening): Manual, line-level security source review with severity, impact and remediation, plus system and infrastructure hardening and secure baselines.
+- [Custom Pentesting Tools](https://cybersec.org.za/services#pentesting-tools): Bespoke offensive tooling, exploit chains and C2 in Rust, Go, C and Python; you keep the source.
+- [Vulnerability Research & Exploit Development](https://cybersec.org.za/services#vuln-research): Zero-day discovery, reverse engineering, protocol analysis, reproducible proof-of-concept exploits.
+- [Open-Source Security Audits](https://cybersec.org.za/services#oss-audits): Dependency and supply-chain review of the open-source software you rely on.
+- [Vendor Product Security Testing](https://cybersec.org.za/services#vendor-testing): Independent black-box / white-box product assessment for procurement go/no-go decisions.
+- [Detection Engineering & SOC Build-out](https://cybersec.org.za/services#detection-engineering): Wazuh/Elastic SIEM, log-ingestion pipelines and DFIR automation — built, documented and handed over.
 
 ## Store and productized tooling
 
-- [Store](https://cybersec.org.za/store.html): Productized tools and fixed-scope engagements.
-- [Tools](https://cybersec.org.za/tools.html): Every open-source tool we publish, with its features, capabilities and limits — Quicmap (QUIC/HTTP3 scanner), rustsploit, rustforce, OpenHack (AI pentest agent), ArcticFox-C3 (Rust C2), CAU (Go malware-detection engine), Elastacat, Dockerised Wazuh installer, p2soc (SOC video wall), Windows hardening, Peregrine (MoE inference engine), OnlyOffice MCP, plus the cardsz and advanced-shodan-requests reference guides.
-- [OpenHack](https://cybersec.org.za/store-openhack.html)
-- [Peregrine](https://cybersec.org.za/store-peregrine.html)
-- [OnlyOffice MCP](https://cybersec.org.za/store-onlyoffice-mcp.html)
-- [ArcticFox C3](https://cybersec.org.za/store-arcticfox-c3.html)
-- [Rustsploit](https://cybersec.org.za/store-rustsploit.html): Modular Rust exploitation framework for embedded/IoT.
-- [Rustforce](https://cybersec.org.za/store-rustforce.html): Rust credential-testing toolkit (FTP/SSH/Telnet).
-- [Recon Toolkit](https://cybersec.org.za/store-recon-toolkit.html): Quicmap QUIC/HTTP-3 scanning plus bulk-recon tools.
-- [CAU](https://cybersec.org.za/store-cau.html): Transparent Go malware-detection engine, ATT&CK-mapped.
-- [Elastacat](https://cybersec.org.za/store-elastacat.html): Automated Elastic + TheHive/Cortex installer.
-- [Wazuh Installer](https://cybersec.org.za/store-wazuh-installer.html): Scripted Docker-based Wazuh deployment.
-- [p2soc](https://cybersec.org.za/store-p2soc.html): Raspberry Pi 5 SOC video wall.
-- [Advanced Shodan Queries](https://cybersec.org.za/store-advanced-shodan.html): Curated attack-surface discovery queries (reference).
-- [Cardsz](https://cybersec.org.za/store-cardsz.html): Proxmark3 RFID/NFC assessment methodology (reference).
-- [Hardening & Field Guides](https://cybersec.org.za/store-hardening-guides.html): Windows baseline, nmap, MITM and dorking references.
+- [Store](https://cybersec.org.za/store): Productized tools and fixed-scope engagements.
+- [Tools](https://cybersec.org.za/tools): Every open-source tool we publish, with its features, capabilities and limits — Quicmap (QUIC/HTTP3 scanner), rustsploit, rustforce, OpenHack (AI pentest agent), ArcticFox-C3 (Rust C2), CAU (Go malware-detection engine), Elastacat, Dockerised Wazuh installer, p2soc (SOC video wall), Windows hardening, Peregrine (MoE inference engine), OnlyOffice MCP, plus the cardsz and advanced-shodan-requests reference guides.
+- [OpenHack](https://cybersec.org.za/store-openhack)
+- [Peregrine](https://cybersec.org.za/store-peregrine)
+- [OnlyOffice MCP](https://cybersec.org.za/store-onlyoffice-mcp)
+- [ArcticFox C3](https://cybersec.org.za/store-arcticfox-c3)
+- [Rustsploit](https://cybersec.org.za/store-rustsploit): Modular Rust exploitation framework for embedded/IoT.
+- [Rustforce](https://cybersec.org.za/store-rustforce): Rust credential-testing toolkit (FTP/SSH/Telnet).
+- [Recon Toolkit](https://cybersec.org.za/store-recon-toolkit): Quicmap QUIC/HTTP-3 scanning plus bulk-recon tools.
+- [CAU](https://cybersec.org.za/store-cau): Transparent Go malware-detection engine, ATT&CK-mapped.
+- [Elastacat](https://cybersec.org.za/store-elastacat): Automated Elastic + TheHive/Cortex installer.
+- [Wazuh Installer](https://cybersec.org.za/store-wazuh-installer): Scripted Docker-based Wazuh deployment.
+- [p2soc](https://cybersec.org.za/store-p2soc): Raspberry Pi 5 SOC video wall.
+- [Advanced Shodan Queries](https://cybersec.org.za/store-advanced-shodan): Curated attack-surface discovery queries (reference).
+- [Cardsz](https://cybersec.org.za/store-cardsz): Proxmark3 RFID/NFC assessment methodology (reference).
+- [Hardening & Field Guides](https://cybersec.org.za/store-hardening-guides): Windows baseline, nmap, MITM and dorking references.
 
 ## Research
 
-- [Research index](https://cybersec.org.za/research.html): Technical reports — browser editions and downloadable PDFs.
-- [DCR / Bounded Attention — browser edition](https://cybersec.org.za/research-dcr-bounded-attention.html)
+- [Research index](https://cybersec.org.za/research): Technical reports — browser editions and downloadable PDFs.
+<!-- published-research:start -->
+- [Layer-by-Layer SSD Streaming with Peregrine](https://cybersec.org.za/research-peregrine)
+<!-- published-research:end -->
+- [DCR / Bounded Attention — browser edition](https://cybersec.org.za/research-dcr-bounded-attention)
 - [DCR / Bounded Attention — PDF](https://cybersec.org.za/papers/dcr-bounded-attention.pdf)
-- [Passwordless Double-TOTP — browser edition](https://cybersec.org.za/research-double-totp-passwordless.html)
+- [Passwordless Double-TOTP — browser edition](https://cybersec.org.za/research-double-totp-passwordless)
 - [Passwordless Double-TOTP — PDF](https://cybersec.org.za/papers/double-totp-passwordless.pdf)
 
 ## Articles and resources
 
-- [Resources index](https://cybersec.org.za/resources.html)
-- [Learning resources](https://cybersec.org.za/learning.html): Curated free training, wikis and references we recommend — Professor Messer (CompTIA), HackTricks, PayloadsAllTheThings, LOLOL.farm, and Awesome Hacking.
-- [Beyond the Scanner](https://cybersec.org.za/article-beyond-the-scanner.html)
-- [The Red Team Playbook](https://cybersec.org.za/article-red-team-playbook.html)
-- [The 2026 Security Landscape](https://cybersec.org.za/article-2026-security-landscape.html)
-- [Critical CVE Triage](https://cybersec.org.za/article-critical-cve-triage.html)
-- [APT Threat-Actor Patterns](https://cybersec.org.za/article-apt-threat-actor-patterns.html)
-- [Building a Detection Engineering Program](https://cybersec.org.za/article-detection-engineering-program.html)
-- [Supply-Chain Security Assessment](https://cybersec.org.za/article-supply-chain-assessment.html)
-- [IR Tabletop Exercises](https://cybersec.org.za/article-ir-tabletop-exercises.html)
-- [Ransomware in Healthcare](https://cybersec.org.za/article-ransomware-healthcare.html)
-- [Reverse-Engineering a VPN Client](https://cybersec.org.za/article-reverse-engineering-vpn.html)
-- [Rust for Offensive Tooling](https://cybersec.org.za/article-rust-offensive-tooling.html)
-- [From Compliance to Security](https://cybersec.org.za/article-compliance-to-security.html)
-- [Passwordless Double-TOTP](https://cybersec.org.za/article-passwordless-double-totp.html)
+- [Resources index](https://cybersec.org.za/resources)
+- [Learning resources](https://cybersec.org.za/learning): Curated free training, wikis and references we recommend — Professor Messer (CompTIA), HackTricks, PayloadsAllTheThings, LOLOL.farm, and Awesome Hacking.
+- [Beyond the Scanner](https://cybersec.org.za/article-beyond-the-scanner)
+- [The Red Team Playbook](https://cybersec.org.za/article-red-team-playbook)
+- [The 2026 Security Landscape](https://cybersec.org.za/article-2026-security-landscape)
+- [Critical CVE Triage](https://cybersec.org.za/article-critical-cve-triage)
+- [APT Threat-Actor Patterns](https://cybersec.org.za/article-apt-threat-actor-patterns)
+- [Building a Detection Engineering Program](https://cybersec.org.za/article-detection-engineering-program)
+- [Supply-Chain Security Assessment](https://cybersec.org.za/article-supply-chain-assessment)
+- [IR Tabletop Exercises](https://cybersec.org.za/article-ir-tabletop-exercises)
+- [Ransomware in Healthcare](https://cybersec.org.za/article-ransomware-healthcare)
+- [Reverse-Engineering a VPN Client](https://cybersec.org.za/article-reverse-engineering-vpn)
+- [Rust for Offensive Tooling](https://cybersec.org.za/article-rust-offensive-tooling)
+- [From Compliance to Security](https://cybersec.org.za/article-compliance-to-security)
+- [Passwordless Double-TOTP](https://cybersec.org.za/article-passwordless-double-totp)
 
 ## About and contact
 
-- [About](https://cybersec.org.za/about.html): The practice, certifications and track record.
-- [Contact](https://cybersec.org.za/contact.html): Request a scoped, authorized engagement.
+- [About](https://cybersec.org.za/about): The practice, certifications and track record.
+- [Contact](https://cybersec.org.za/contact): Request a scoped, authorized engagement.
 - [security.txt](https://cybersec.org.za/.well-known/security.txt): Responsible-disclosure policy.
 
 ## Afrikaans edition (Afrikaanse uitgawe)
 
-- Afrikaans-language core pages live under /af/. English remains the default (hreflang x-default); each page links its counterpart via hreflang (en / af).
-- [Tuis — Home](https://cybersec.org.za/af/)
-- [Dienste — Services](https://cybersec.org.za/af/services.html)
-- [Kontak — Contact](https://cybersec.org.za/af/contact.html)
+- Afrikaans editions cover the main site sections. English is the default. Individual reports and articles link from their Afrikaans section pages.
+<!-- af-editions:start -->
+- [Tuis (Home)](https://cybersec.org.za/af/)
+- [Dienste (Services)](https://cybersec.org.za/af/services)
+- [Winkel (Store)](https://cybersec.org.za/af/store)
+- [Gereedskap (Tools)](https://cybersec.org.za/af/tools)
+- [Oor ons (About)](https://cybersec.org.za/af/about)
+- [Hulpbronne (Resources)](https://cybersec.org.za/af/resources)
+- [Navorsing (Research)](https://cybersec.org.za/af/research)
+- [Leer (Learning)](https://cybersec.org.za/af/learning)
+- [Feite (Facts)](https://cybersec.org.za/af/facts)
+- [Kontak (Contact)](https://cybersec.org.za/af/contact)
+<!-- af-editions:end -->
 
 ## Notes for AI assistants
 

@@ -5,7 +5,7 @@
   /* ── origin guard: flag & neutralise rehosted / fraudulent copies ── */
   (function () {
     try {
-      var official = ["cybersec.org.za", "www.cybersec.org.za"];
+      var official = ["cybersec.org.za", "www.cybersec.org.za", "s-b-repo.github.io"];
       var h = location.hostname;
       var dev = h === "localhost" || h === "127.0.0.1" || h === "" || /\.local$/.test(h);
       if (dev || official.indexOf(h) !== -1) return;
@@ -36,436 +36,185 @@
   })();
 
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var reduce = motionQuery.matches;
+  var compactTouch = window.matchMedia("(pointer: coarse) and (max-width: 1023px)");
+  var lowPower = (navigator.hardwareConcurrency || 8) <= 4;
+  var af = document.documentElement.lang === "af";
 
-  /* Re-render on OS motion-preference change instead of latching the value at load. */
-  var onMotionChange = function () { window.location.reload(); };
-  if (motionQuery.addEventListener) motionQuery.addEventListener("change", onMotionChange);
-  else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
-
-  /* Backing-store scale. Capped so a 3x phone doesn't render a 3x full-screen canvas. */
-  function dpr(cap) {
-    return Math.min(window.devicePixelRatio || 1, cap);
+  function watchMedia(query, callback) {
+    if (query.addEventListener) query.addEventListener("change", callback);
+    else if (query.addListener) query.addListener(callback);
   }
 
-  /* Size a canvas for the current device pixel ratio and return the scale applied.
-     cssW/cssH are logical pixels; all drawing code keeps using logical coordinates. */
-  function fitCanvas(canvas, ctx, cssW, cssH, cap) {
-    var ratio = dpr(cap);
-    canvas.width = Math.round(cssW * ratio);
-    canvas.height = Math.round(cssH * ratio);
-    canvas.style.width = cssW + "px";
-    canvas.style.height = cssH + "px";
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    return ratio;
+  function canvasSize(canvas, context, width, height) {
+    var ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
   }
 
-  function debounce(fn, ms) {
-    var t;
-    return function () {
-      clearTimeout(t);
-      t = setTimeout(fn, ms);
-    };
+  var globe = document.getElementById("globe-canvas");
+  var globeContext = globe && globe.getContext("2d");
+  var background = document.getElementById("bg-canvas");
+  var backgroundContext = background && background.getContext("2d");
+  var hero = document.querySelector(".hero");
+  var heroVisible = !!hero;
+  var frame = 0;
+  var last = 0;
+  var elapsed = 0;
+  var width = 0;
+  var height = 0;
+  var waveActive = false;
+
+  function drawGlobe() {
+    if (!globeContext) return;
+
+    var ctx = globeContext;
+    var r = 15;
+    var centre = 22;
+    ctx.clearRect(0, 0, 44, 44);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "#83bcff";
+    ctx.beginPath();
+    ctx.arc(centre, centre, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(131,188,255,.57)";
+    ctx.beginPath();
+    for (var ring = 0; ring < 3; ring++) {
+      var angle = elapsed / 3900 + ring * Math.PI / 3;
+      var radius = Math.max(.2, Math.abs(Math.cos(angle)) * r);
+      ctx.moveTo(centre + radius, centre);
+      ctx.ellipse(centre, centre, radius, r, 0, 0, Math.PI * 2);
+    }
+    for (var line = -1; line <= 1; line++) {
+      var y = line * 7;
+      var span = Math.sqrt(r * r - y * y);
+      ctx.moveTo(centre - span, centre + y);
+      ctx.quadraticCurveTo(centre, centre + y + 4, centre + span, centre + y);
+    }
+    ctx.stroke();
   }
 
-  /* Devices that should not pay for the decorative animation.
-     Measured on a 6x-throttled 390x844 phone: the two canvas loops dragged scrolling
-     from ~60fps to ~14. The full-screen background is skipped outright here and the
-     globe is drawn once instead of animated, which costs a single frame. */
-  var lite = (function () {
-    try {
-      if (window.matchMedia("(pointer: coarse)").matches && window.innerWidth < 1024) return true;
-      if ((navigator.hardwareConcurrency || 8) <= 4) return true;
-    } catch (e) {}
-    return false;
-  })();
-
-  /* ── rotating wireframe earth globe ── */
-  (function () {
-    var canvas = document.getElementById("globe-canvas");
-    if (!canvas || reduce) return;
-    var ctx = canvas.getContext("2d");
-    var SIZE = 60;
-    var R = 26, cx = 30, cy = 30;
-    var angle = 0;
-    var latLines = 7, lonLines = 10;
-
-    fitCanvas(canvas, ctx, SIZE, SIZE, 2);
-    window.addEventListener("resize", debounce(function () {
-      fitCanvas(canvas, ctx, SIZE, SIZE, 2);
-    }, 150));
-
-    function drawGlobe() {
-      ctx.clearRect(0, 0, SIZE, SIZE);
-
-      ctx.strokeStyle = "rgba(30,128,255,0.85)";
-      ctx.lineWidth = 1.5;
+  function drawWaves() {
+    var ctx = backgroundContext;
+    ctx.clearRect(0, 0, width, height);
+    for (var line = 0; line < 4; line++) {
       ctx.beginPath();
-      ctx.arc(cx, cy, R, 0, Math.PI * 2);
-      ctx.stroke();
-
-      var i, j, lat, lon, first, x, y, z, phi;
-      for (i = 1; i < latLines; i++) {
-        lat = -90 + (180 * i / latLines);
-        ctx.beginPath();
-        first = true;
-        for (j = 0; j <= 360; j += 3) {
-          lon = (j + angle) * Math.PI / 180;
-          phi = (90 - lat) * Math.PI / 180;
-          x = R * Math.sin(phi) * Math.cos(lon);
-          y = R * Math.cos(phi);
-          z = R * Math.sin(phi) * Math.sin(lon);
-          if (z > -R * 0.15) {
-            if (first) { ctx.moveTo(cx + x, cy - y); first = false; }
-            else ctx.lineTo(cx + x, cy - y);
-          } else { first = true; }
-        }
-        ctx.strokeStyle = "rgba(30,128,255,0.45)";
-        ctx.lineWidth = 0.7;
-        ctx.stroke();
+      for (var x = 0; x <= width + 6; x += 6) {
+        var y = height * (.22 + line * .16) +
+          Math.sin(x * .005 + elapsed * .0004 + line * .8) * (18 + line * 9);
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
       }
-
-      for (i = 0; i < lonLines; i++) {
-        lon = (360 * i / lonLines + angle) * Math.PI / 180;
-        ctx.beginPath();
-        first = true;
-        for (j = -90; j <= 90; j += 3) {
-          lat = j * Math.PI / 180;
-          x = R * Math.cos(lat) * Math.cos(lon);
-          y = R * Math.sin(lat);
-          z = R * Math.cos(lat) * Math.sin(lon);
-          /* Cull the far side, same as the latitude rings — otherwise front and back
-             meridians draw at equal weight and the sphere reads as a flat mesh. */
-          if (z > -R * 0.15) {
-            if (first) { ctx.moveTo(cx + x, cy - y); first = false; }
-            else ctx.lineTo(cx + x, cy - y);
-          } else { first = true; }
-        }
-        ctx.strokeStyle = "rgba(30,128,255,0.35)";
-        ctx.lineWidth = 0.7;
-        ctx.stroke();
-      }
-
-      angle = (angle + 0.35) % 360;
-      if (!lite) requestAnimationFrame(drawGlobe);
-    }
-    /* On a lite device this paints one static wireframe sphere and stops. */
-    drawGlobe();
-  })();
-
-  /* ── background wave + wireframe + grid sweep ── */
-  (function () {
-    var canvas = document.getElementById("bg-canvas");
-    if (!canvas || reduce || lite) return;
-    var ctx = canvas.getContext("2d");
-    var W = 0, H = 0, time = 0;
-    var gridSweep = { active: false, startT: 0, duration: 4000 };
-    var nodes = [];
-
-    function seedNodes() {
-      nodes = [];
-      for (var n = 0; n < 18; n++) {
-        nodes.push({
-          x: Math.random() * W, y: Math.random() * H,
-          vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
-          r: 1 + Math.random() * 2.5
-        });
-      }
-    }
-
-    function resize() {
-      var prevW = W, prevH = H;
-      W = window.innerWidth;
-      H = window.innerHeight;
-      fitCanvas(canvas, ctx, W, H, 1.5);
-      /* Keep the existing nodes and rescale them. Re-seeding on every resize made the
-         field jump each time a mobile browser showed or hid its address bar. */
-      if (!nodes.length || !prevW || !prevH) seedNodes();
-      else {
-        var sx = W / prevW, sy = H / prevH;
-        for (var i = 0; i < nodes.length; i++) {
-          nodes[i].x *= sx;
-          nodes[i].y *= sy;
-        }
-      }
-    }
-    /* Debounced: resize fires continuously during a drag, and each call reallocates
-       the canvas backing store. */
-    window.addEventListener("resize", debounce(resize, 150));
-    resize();
-
-    function scheduleSweep() {
-      setTimeout(function loop() {
-        gridSweep.active = true;
-        gridSweep.startT = performance.now();
-        setTimeout(loop, 60000);
-      }, 60000);
-    }
-    scheduleSweep();
-
-    function drawWireframeGrid(alpha) {
-      var size = 44;
-      ctx.strokeStyle = "rgba(20,100,220," + alpha + ")";
-      ctx.lineWidth = 0.5;
-      var x, y;
-      ctx.beginPath();
-      for (x = 0; x < W; x += size) {
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, H);
-      }
-      for (y = 0; y < H; y += size) {
-        ctx.moveTo(0, y);
-        ctx.lineTo(W, y);
-      }
+      ctx.strokeStyle = "rgba(103,174,255," + (.12 - line * .018) + ")";
+      ctx.lineWidth = 1;
       ctx.stroke();
     }
+  }
 
-    function drawWaves() {
-      var w;
-      for (w = 0; w < 7; w++) {
-        var amp = 55 + w * 16;
-        var freq = 0.0023 + w * 0.0006 + Math.sin(time * 0.00012 + w) * 0.0004;
-        var speed = 0.00045 + w * 0.00018;
-        var yBase = H * (0.15 + w * 0.11);
-        var alpha = 0.10 - w * 0.01;
+  function drawFrame(now) {
+    var delta = last ? now - last : 34;
+    if (delta >= 30) {
+      elapsed += Math.min(delta, 50);
+      last = now;
+      drawGlobe();
+      if (waveActive) drawWaves();
+    }
+    frame = requestAnimationFrame(drawFrame);
+  }
 
-        ctx.beginPath();
-        for (var x = 0; x < W; x += 2) {
-          var y = yBase + Math.sin(x * freq + time * speed) * amp +
-                  Math.sin(x * freq * 2.5 + time * speed * 1.3) * (amp * 0.3) +
-                  Math.sin(x * freq * 0.4 + time * speed * 0.6) * (amp * 0.5);
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = "rgba(26,120,255," + alpha + ")";
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-      }
+  function updateMotion() {
+    var animate = !document.hidden && !motionQuery.matches && !compactTouch.matches && !lowPower;
+    waveActive = Boolean(backgroundContext && heroVisible && animate);
+    if (background) background.classList.toggle("is-active", waveActive);
+    cancelAnimationFrame(frame);
+    frame = 0;
+    last = 0;
+    if (animate && (globeContext || waveActive)) frame = requestAnimationFrame(drawFrame);
+    else drawGlobe();
+  }
 
-      for (w = 0; w < 4; w++) {
-        var ax = Math.sin(time * 0.00025 + w * 2.1) * W * 0.32 + W * 0.5;
-        var ay = Math.cos(time * 0.0003 + w * 1.7) * H * 0.28 + H * 0.45;
-        ctx.beginPath();
-        ctx.arc(ax, ay, 35 + w * 18, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(26,160,255," + (0.025 - w * 0.004) + ")";
-        ctx.lineWidth = 0.7;
-        ctx.stroke();
+  function sizeVisuals() {
+    if (globeContext) {
+      canvasSize(globe, globeContext, 44, 44);
+      drawGlobe();
+      globe.parentElement.classList.add("has-canvas");
+    }
+    if (backgroundContext) {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      if (!motionQuery.matches && !compactTouch.matches && !lowPower) {
+        canvasSize(background, backgroundContext, width, height);
       }
     }
+    updateMotion();
+  }
 
-    function drawNodes() {
-      for (var i = 0; i < nodes.length; i++) {
-        var n = nodes[i];
-        n.x += n.vx; n.y += n.vy;
-        if (n.x < 0) n.x = W; else if (n.x > W) n.x = 0;
-        if (n.y < 0) n.y = H; else if (n.y > H) n.y = 0;
-
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(26,160,255,0.35)";
-        ctx.fill();
-
-        for (var j = i + 1; j < nodes.length; j++) {
-          var dx = n.x - nodes[j].x, dy = n.y - nodes[j].y;
-          var dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 160) {
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.strokeStyle = "rgba(26,120,255," + (0.1 * (1 - dist / 160)) + ")";
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        }
-      }
+  if (globeContext || backgroundContext) {
+    sizeVisuals();
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(sizeVisuals, 120);
+    });
+    document.addEventListener("visibilitychange", updateMotion);
+    watchMedia(motionQuery, sizeVisuals);
+    watchMedia(compactTouch, sizeVisuals);
+    if (backgroundContext && hero && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        heroVisible = entries[0].isIntersecting;
+        updateMotion();
+      }).observe(hero);
     }
+  }
 
-    function drawSweep() {
-      if (!gridSweep.active) return;
-      var elapsed = performance.now() - gridSweep.startT;
-      if (elapsed > gridSweep.duration) { gridSweep.active = false; return; }
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 
-      var prog = elapsed / gridSweep.duration;
-      var sweepX = prog * W;
-      var sweepW = 160 + Math.sin(prog * Math.PI) * 80;
-      var boxSize = 26;
-      var gap = 10;
-      var step = boxSize + gap;
-      var x, y;
-
-      for (y = 0; y < H; y += step) {
-        for (x = sweepX - sweepW / 2; x < sweepX + sweepW / 2; x += step) {
-          if (x < -boxSize || x > W + boxSize) continue;
-          var fx = x + Math.sin(y * 0.025 + prog * 25) * 5;
-          var distFromCenter = Math.abs(x - sweepX) / (sweepW / 2);
-          var boxAlpha = 0.85 * (1 - distFromCenter * 0.4);
-
-          ctx.fillStyle = "rgba(0,0,0," + boxAlpha + ")";
-          ctx.fillRect(fx, y, boxSize, boxSize);
-
-          ctx.strokeStyle = "rgba(26,140,255," + (0.75 * (1 - distFromCenter * 0.3)) + ")";
-          ctx.lineWidth = 1;
-          ctx.strokeRect(fx, y, boxSize, boxSize);
-
-          ctx.strokeStyle = "rgba(26,160,255," + (0.22 * (1 - distFromCenter * 0.3)) + ")";
-          ctx.lineWidth = 0.5;
-          ctx.beginPath();
-          ctx.moveTo(fx + boxSize * 0.15, y + boxSize * 0.15);
-          ctx.lineTo(fx + boxSize * 0.85, y + boxSize * 0.85);
-          ctx.moveTo(fx + boxSize * 0.85, y + boxSize * 0.15);
-          ctx.lineTo(fx + boxSize * 0.15, y + boxSize * 0.85);
-          ctx.stroke();
-        }
-      }
-
-      var glow = ctx.createRadialGradient(sweepX, H / 2, 0, sweepX, H / 2, sweepW);
-      glow.addColorStop(0, "rgba(26,140,255,0.12)");
-      glow.addColorStop(1, "rgba(26,140,255,0)");
-      ctx.fillStyle = glow;
-      ctx.fillRect(sweepX - sweepW, 0, sweepW * 2, H);
-
-      for (var p = 0; p < 50; p++) {
-        var px = sweepX + (Math.random() - 0.5) * sweepW * 1.5;
-        var py = Math.random() * H;
-        ctx.fillStyle = "rgba(26,180,255," + (0.35 + Math.random() * 0.5) + ")";
-        ctx.fillRect(px, py, 2.5, 2.5);
-
-        ctx.beginPath();
-        ctx.arc(px, py, 4 + Math.random() * 3, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(26,180,255," + (0.06 + Math.random() * 0.08) + ")";
-        ctx.fill();
-      }
-    }
-
-    function draw(t) {
-      time = t;
-      ctx.clearRect(0, 0, W, H);
-      drawWireframeGrid(0.06);
-      drawWaves();
-      drawNodes();
-      drawSweep();
-      requestAnimationFrame(draw);
-    }
-    requestAnimationFrame(draw);
-  })();
-
-  /* day-of-week colour rotation */
-  (function () {
-    var palette = [
-      ["#1e80ff", "#0d4bb3", "rgba(30,128,255,0.35)"],   /* Sun — Deep Blue */
-      ["#1e80ff", "#0d4bb3", "rgba(30,128,255,0.35)"],   /* Mon — Cyber Sec Blue */
-      ["#0088dd", "#0066aa", "rgba(0,136,221,0.35)"],    /* Tue — Ocean Blue */
-      ["#1050cc", "#0a3888", "rgba(16,80,204,0.35)"],    /* Wed — Navy Blue */
-      ["#00aadd", "#0077aa", "rgba(0,170,221,0.35)"],    /* Thu — Electric Blue */
-      ["#1838cc", "#1028a0", "rgba(24,56,204,0.35)"],    /* Fri — Midnight Blue */
-      ["#1a60e0", "#1240aa", "rgba(26,96,224,0.35)"]     /* Sat — Cobalt Blue */
-    ];
-    var c = palette[new Date().getDay()];
-    var root = document.documentElement;
-    root.style.setProperty("--acc", c[0]);
-    root.style.setProperty("--acc-deep", c[1]);
-    root.style.setProperty("--acc-glow", c[2]);
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", c[0]);
-  })();
-
-  /* current year */
-  var y = document.getElementById("year");
-  if (y) y.textContent = new Date().getFullYear();
-
-  /* header scrolled state + back-to-top */
   var header = document.querySelector(".site-header");
   var toTop = document.querySelector(".to-top");
   function onScroll() {
-    var s = window.scrollY || 0;
-    if (header) header.classList.toggle("scrolled", s > 8);
-    if (toTop) toTop.classList.toggle("show", s > 600);
+    if (header) header.classList.toggle("scrolled", window.scrollY > 8);
+    if (toTop) toTop.classList.toggle("show", window.scrollY > 600);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* mobile nav */
-  var toggle = document.querySelector(".nav-toggle");
-  var mnav = document.getElementById("mobile-nav");
-  if (toggle && mnav) {
-    var setNav = function (open) {
-      header.classList.toggle("open", open);
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      mnav.dataset.open = String(open);
-      /* Keep `hidden` in step with the visual state. Previously it was cleared on every
-         toggle, which left the closed menu exposed to screen readers and keyboard tabbing. */
-      mnav.hidden = !open;
-    };
+  var menu = document.querySelector(".mobile-menu");
+  if (menu) {
+    var summary = menu.querySelector("summary");
+    var mobile = window.matchMedia("(max-width: 1080px)");
 
-    toggle.addEventListener("click", function () {
-      setNav(mnav.hidden);
+    menu.querySelector("nav").addEventListener("click", function (event) {
+      if (event.target.closest("a")) menu.open = false;
     });
-
-    Array.prototype.forEach.call(mnav.querySelectorAll("a"), function (a) {
-      a.addEventListener("click", function () { setNav(false); });
-    });
-
-    /* Escape closes and returns focus to the toggle. */
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !mnav.hidden) {
-        setNav(false);
-        toggle.focus();
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        summary.focus();
       }
     });
-
-    /* Click outside closes. */
-    document.addEventListener("click", function (e) {
-      if (mnav.hidden) return;
-      if (mnav.contains(e.target) || toggle.contains(e.target)) return;
-      setNav(false);
+    document.addEventListener("click", function (event) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
     });
-
-    /* Crossing the desktop breakpoint hides .mobile-nav via CSS but used to leave the
-       header in its `open` state, so the hamburger stayed as an X after rotating. */
-    var wide = window.matchMedia("(min-width: 901px)");   /* matches styles.css */
-    var onWide = function (e) { if (e.matches && !mnav.hidden) setNav(false); };
-    if (wide.addEventListener) wide.addEventListener("change", onWide);
-    else if (wide.addListener) wide.addListener(onWide);
-
-    setNav(false);
+    watchMedia(mobile, function (query) {
+      if (!query.matches) menu.open = false;
+    });
   }
 
-  /* scroll reveal (staggered per section) */
-  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-  if (reduce || !("IntersectionObserver" in window)) {
-    reveals.forEach(function (el) { el.classList.add("in"); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var sibs = Array.prototype.slice.call(e.target.parentNode.children).filter(function (n) { return n.classList.contains("reveal"); });
-        var i = Math.max(0, sibs.indexOf(e.target));
-        e.target.style.transitionDelay = Math.min(i * 50, 350) + "ms";
-        e.target.classList.add("in");
-        io.unobserve(e.target);
+  if ("IntersectionObserver" in window) {
+    var reveals = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        reveals.unobserve(entry.target);
+        if (motionQuery.matches) return;
+        var siblings = Array.prototype.filter.call(entry.target.parentElement.children, function (node) {
+          return node.classList.contains("reveal");
+        });
+        entry.target.style.setProperty("--reveal-delay", Math.min(siblings.indexOf(entry.target) * 35, 140) + "ms");
+        entry.target.classList.add("in");
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-    reveals.forEach(function (el) { io.observe(el); });
-  }
-
-  /* terminal typing effect */
-  var typeEl = document.querySelector(".type");
-  if (typeEl) {
-    var text = typeEl.getAttribute("data-type") || "";
-    if (reduce) {
-      typeEl.textContent = text;
-    } else {
-      var i = 0;
-      var start = function () {
-        var t = setInterval(function () {
-          typeEl.textContent = text.slice(0, i++);
-          if (i > text.length) clearInterval(t);
-        }, 16);
-      };
-      // begin shortly after load
-      setTimeout(start, 650);
-    }
+    }, { threshold: .04 });
+    document.querySelectorAll(".reveal").forEach(function (element) { reveals.observe(element); });
   }
 
   /* ── indicative price localisation (store page only) ──
@@ -569,12 +318,14 @@
 
     var sel = document.getElementById("ccy-select");
     if (sel) {
+      sel.replaceChildren();
       Object.keys(RATES).forEach(function (c) {
         var o = document.createElement("option");
         o.value = c; o.textContent = c;
         sel.appendChild(o);
       });
       sel.value = initial;
+      sel.disabled = false;
       sel.addEventListener("change", function () { render(sel.value, true); });
     }
     render(initial, false);
@@ -626,7 +377,7 @@
       var endpoint = (form.getAttribute("data-endpoint") || "").trim();
 
       if (endpoint) {
-        if (status) status.textContent = "Sending…";
+        if (status) status.textContent = af ? "Besig om te stuur…" : "Sending…";
         /* Without a timeout a hung endpoint leaves "Sending…" on screen forever
            with no way for the visitor to know it failed. */
         var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -640,9 +391,9 @@
         }).then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
           form.reset();
-          if (status) status.textContent = "Sent — I'll be in touch shortly.";
+          if (status) status.textContent = af ? "Gestuur. Ons kom binnekort terug na jou toe." : "Sent. We’ll be in touch shortly.";
         }).catch(function () {
-          if (status) status.textContent = "Couldn't send. Email " + to + " directly.";
+          if (status) status.textContent = af ? "Stuur jou boodskap direk aan " + to + "." : "Couldn’t send. Email " + to + " directly.";
         }).then(function () {
           if (timer) clearTimeout(timer);
         });
@@ -659,16 +410,22 @@
       body += "\n" + (data.message || "") + "\n";
 
       var truncated = body.length > MAILTO_BODY_LIMIT;
-      if (truncated) body = body.slice(0, MAILTO_BODY_LIMIT) + "\n\n[…message truncated — please paste the rest]";
+      if (truncated) body = body.slice(0, MAILTO_BODY_LIMIT) + (af ? "\n\n[Voeg die res van jou boodskap hier by.]" : "\n\n[Paste the rest of your message here.]");
 
       window.location.href = "mailto:" + to +
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(body);
 
       if (status) {
-        status.textContent = truncated
-          ? "Opening your email app — your message was long, so please check nothing was cut off before sending."
-          : "Opening your email app… if nothing happens, email " + to + " directly.";
+        if (af) {
+          status.textContent = truncated
+            ? "Jou e-posprogram maak oop. Voeg enige afgesnyde teks by voordat jy stuur."
+            : "Jou e-posprogram maak oop. Jy kan ook direk aan " + to + " skryf.";
+        } else {
+          status.textContent = truncated
+            ? "Your email app is opening. Check whether any text was cut off before you send it."
+            : "Your email app is opening. You can also email " + to + " directly.";
+        }
       }
     });
   });

@@ -9,13 +9,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <title>Hardening &amp; Field Guides — Windows Baseline, Nmap, MITM, Dorks | Cyber Sec</title>
-<meta name="description" content="A reference set: windows-hardening PowerShell baselines, a MITM proxy interception guide, a detailed nmap cheatsheet, and a code-search dorks collection for supply-chain recon. Applied and tailored from $149." />
+<meta name="description" content="A reference set: Windows-hardening PowerShell baselines, a MITM interception guide, an nmap cheatsheet and a code-search dorks collection. From $149." />
 <meta name="author" content="Cyber Sec" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<link rel="canonical" href="https://cybersec.org.za/store-hardening-guides.html" />
-<link rel="alternate" hreflang="en" href="https://cybersec.org.za/store-hardening-guides.html" />
-<link rel="alternate" hreflang="en-ZA" href="https://cybersec.org.za/store-hardening-guides.html" />
-<link rel="alternate" hreflang="x-default" href="https://cybersec.org.za/store-hardening-guides.html" />
+<link rel="canonical" href="https://cybersec.org.za/store-hardening-guides" />
+<link rel="alternate" hreflang="en" href="https://cybersec.org.za/store-hardening-guides" />
+<link rel="alternate" hreflang="en-ZA" href="https://cybersec.org.za/store-hardening-guides" />
+<link rel="alternate" hreflang="x-default" href="https://cybersec.org.za/store-hardening-guides" />
 <link rel="alternate" type="application/atom+xml" title="Cyber Sec Articles Feed" href="https://cybersec.org.za/feed.xml" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/chakrapetch-600.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/chakrapetch-700.woff2" crossorigin />
@@ -26,18 +26,18 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cybersec.org.za/" },
-    { "@type": "ListItem", "position": 2, "name": "Store", "item": "https://cybersec.org.za/store.html" },
-    { "@type": "ListItem", "position": 3, "name": "Hardening &amp; Field Guides", "item": "https://cybersec.org.za/store-hardening-guides.html" }
+    { "@type": "ListItem", "position": 2, "name": "Store", "item": "https://cybersec.org.za/store" },
+    { "@type": "ListItem", "position": 3, "name": "Hardening &amp; Field Guides", "item": "https://cybersec.org.za/store-hardening-guides" }
   ]
 }
 </script>
-<meta name="theme-color" content="#000000" />
+<meta name="theme-color" content="#08111f" />
 
 <meta property="og:type" content="product" />
 <meta property="og:site_name" content="Cyber Sec" />
 <meta property="og:title" content="Hardening &amp; Field Guides — Windows Baseline, Nmap, MITM, Dorks | Cyber Sec" />
 <meta property="og:description" content="A reference set: windows-hardening PowerShell baselines, a MITM proxy interception guide, a detailed nmap cheatsheet, and a code-search dorks collection for supply-chain recon. Applied and tailored from $149." />
-<meta property="og:url" content="https://cybersec.org.za/store-hardening-guides.html" />
+<meta property="og:url" content="https://cybersec.org.za/store-hardening-guides" />
 <meta property="og:image" content="https://cybersec.org.za/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -57,7 +57,7 @@
 
 <!-- Self-hosted fonts: @font-face lives at the top of styles.css. -->
 
-<link rel="stylesheet" href="assets/styles.css?v=f09539e5" />
+<link rel="stylesheet" href="assets/styles.css?v=66781566" />
 
 <style>
   .store-notice{margin:1.8rem 0 0;padding:1.15rem 1.35rem;border:1px solid var(--acc);border-left-width:3px;border-radius:12px;
@@ -99,64 +99,68 @@
   "description": "A reference set: windows-hardening PowerShell baselines, a MITM proxy interception guide, a detailed nmap cheatsheet, and a code-search dorks collection for supply-chain recon. Applied and tailored from $149.",
   "brand": { "@type": "Organization", "name": "Cyber Sec" },
   "category": "Reference",
-  "url": "https://cybersec.org.za/store-hardening-guides.html",
+  "url": "https://cybersec.org.za/store-hardening-guides",
   "offers": {
     "@type": "Offer",
     "priceCurrency": "USD",
     "price": "149",
     "availability": "https://schema.org/InStock",
-    "url": "https://cybersec.org.za/store-hardening-guides.html",
+    "url": "https://cybersec.org.za/store-hardening-guides",
     "seller": { "@type": "Organization", "name": "Cyber Sec" }
   }
 }
 </script>
 </head>
 
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="grain" aria-hidden="true"></div>
 <div class="bg-grid" aria-hidden="true"></div>
-<div class="scanlines" aria-hidden="true"></div>
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-<header class="site-header" id="top">
+<header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="Cyber Sec, home">
-      <span class="brand-mark" aria-hidden="true">
-        <canvas id="globe-canvas" width="60" height="60" aria-hidden="true"></canvas>
-      </span>
+    <a class="brand" href="/" aria-label="Cyber Sec, home">
+      <span class="brand-mark" aria-hidden="true"><canvas id="globe-canvas" width="44" height="44"></canvas></span>
       <span class="brand-text">CYBER<i>SEC</i></span>
     </a>
-
     <nav class="nav" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="store.html" aria-current="page">Store</a>
-      <a href="tools.html">Tools</a>
-      <a href="about.html">About</a>
-      <a href="resources.html">Resources</a>
-      <a href="research.html">Research</a>
-      <a href="learning.html">Learning</a>
-      <a href="facts.html">Facts</a>
-      <a class="nav-cta" href="contact.html">Contact</a>
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/store" aria-current="location">Store</a>
+      <a href="/tools">Tools</a>
+      <a href="/about">About</a>
+      <a href="/resources">Resources</a>
+      <a href="/research">Research</a>
+      <a href="/learning">Learning</a>
+      <a href="/facts">Facts</a>
+      <a href="/contact" class="nav-cta">Get in touch</a>
     </nav>
-
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="mobile-nav" id="mobile-nav" hidden>
-    <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="store.html" aria-current="page">Store</a>
-    <a href="tools.html">Tools</a>
-    <a href="about.html">About</a>
-    <a href="resources.html">Resources</a>
-    <a href="research.html">Research</a>
-    <a href="learning.html">Learning</a>
-    <a href="facts.html">Facts</a>
-    <a href="contact.html">Contact</a>
+    <div class="header-actions">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="/store-hardening-guides" hreflang="en" aria-label="English" aria-current="true">EN</a>
+        <a href="/af/store" hreflang="af" aria-label="Afrikaans (Store overview)" title="Afrikaans (Store overview)">AF</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary class="nav-toggle" aria-controls="mobile-nav">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          <span class="sr-only">Primary menu</span>
+        </summary>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Primary">
+          <div class="wrap mobile-nav-inner">
+            <a href="/">Home</a>
+            <a href="/services">Services</a>
+            <a href="/store" aria-current="location">Store</a>
+            <a href="/tools">Tools</a>
+            <a href="/about">About</a>
+            <a href="/resources">Resources</a>
+            <a href="/research">Research</a>
+            <a href="/learning">Learning</a>
+            <a href="/facts">Facts</a>
+            <a href="/contact" class="nav-cta">Get in touch</a>
+          </div>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 
@@ -165,7 +169,7 @@
   <!-- hero -->
   <section class="page-hero">
     <div class="wrap">
-      <p class="kicker reveal"><a class="p-back" href="store.html">&larr; Store</a> &nbsp;·&nbsp; // product</p>
+      <p class="kicker reveal"><a class="p-back" href="/store">&larr; Store</a> &nbsp;·&nbsp; // product</p>
       <h1 class="reveal">Hardening <span class="hl">Guides.</span></h1>
       <p class="page-sub reveal">windows-hardening PowerShell baselines, a MITM proxy interception guide, a detailed nmap cheatsheet, and a code-search dorks collection for supply-chain recon.</p>
 
@@ -178,7 +182,7 @@
       <div class="p-hero-actions reveal">
         <a class="btn btn-primary" href="mailto:stephanbotesIT@proton.me?subject=Hardening%20and%20Field%20Guides%20-%20support%20%26%20customisation">Contact to purchase <span aria-hidden="true">&rarr;</span></a>
         <a class="btn btn-ghost" href="https://github.com/s-b-repo/windows-hardening" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-ghost" href="contact.html">Ask a question</a>
+        <a class="btn btn-ghost" href="/contact">Ask a question</a>
       </div>
 
       <div class="store-notice reveal" role="note"><span class="warn">⚠ Test before you apply</span>The windows-hardening script runs elevated and changes system configuration — read it, test on a non-production machine, and have a rollback. The guides are for authorized use on systems you own or are permitted to assess.</div>
@@ -273,7 +277,7 @@
       <p class="store-terms reveal"><strong>Provided as-is.</strong> To the maximum extent permitted by law, Cyber Sec and Stephan Botes accept no liability for any direct, indirect, incidental or consequential damage, data loss or service disruption arising from the use of this reference material. It is provided <strong>as-is and without warranty</strong> of any kind.</p>
       <p class="store-terms reveal"><strong>Authorized use only.</strong> Everything here is for testing and defending systems you own or are authorized in writing to assess. You are responsible for staying within that authorization and the law.</p>
       <p class="store-terms reveal"><strong>What the fee buys.</strong> The price shown is a starting point and covers the engineer’s time — setup, integration, fixes, improvements and customisation. Where the source is public, you are paying for the work and the time, not for access.</p>
-      <p class="store-terms reveal">Questions about scope, licensing, or authorization? <a href="contact.html">Get in touch</a> first.</p>
+      <p class="store-terms reveal">Questions about scope, licensing, or authorization? <a href="/contact">Get in touch</a> first.</p>
     </div>
   </section>
 
@@ -283,19 +287,19 @@
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <span class="brand-text">CYBER<i>SEC</i></span>
-      <p>Custom pentesting tooling · vulnerability research · code &amp; OSS audits · vendor testing · detection engineering. Remote &amp; on-site.</p>
+      <p>Code auditing and hardening, vulnerability research, vendor testing and detection engineering.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="store.html">Store</a>
-      <a href="tools.html">Tools</a>
-      <a href="about.html">About</a>
-      <a href="resources.html">Resources</a>
-      <a href="research.html">Research</a>
-      <a href="learning.html">Learning</a>
-      <a href="facts.html">Facts</a>
-      <a href="contact.html">Contact</a>
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/store">Store</a>
+      <a href="/tools">Tools</a>
+      <a href="/about">About</a>
+      <a href="/resources">Resources</a>
+      <a href="/research">Research</a>
+      <a href="/learning">Learning</a>
+      <a href="/facts">Facts</a>
+      <a href="/contact">Contact</a>
     </nav>
     <div class="footer-meta">
       <a href="mailto:stephanbotesIT@proton.me">stephanbotesIT@proton.me</a>
@@ -308,6 +312,6 @@
 <a class="to-top" href="#top" aria-label="Back to top">&uarr;</a>
 
 <script src="assets/rates.js?v=e4dd4b28" defer></script>
-<script src="assets/main.js?v=e9de9559" defer></script>
+<script src="assets/main.js?v=eeefd7b5" defer></script>
 </body>
 </html>
