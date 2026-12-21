@@ -331,6 +331,53 @@
     render(initial, false);
   })();
 
+  /* pre-select engagement type from ?offer=... on contact page */
+  (function () {
+    var select = document.getElementById("f-type");
+    var msg = document.getElementById("f-msg");
+    if (!select || typeof URLSearchParams === "undefined") return;
+    var offer = (new URLSearchParams(window.location.search).get("offer") || "").toLowerCase();
+    var map = {
+      "code-audit": ["Code Audit — Sprint (from $1,800)", "Interested in a fixed-scope Code Audit Sprint.\nRepository size / stack:\nTimeline:\n"],
+      "pentest": ["Web App Pentest — Fixed Scope (from $2,500)", "Interested in a fixed-scope Web App Pentest.\nApp type / roles / endpoints:\nTarget timeline:\n"],
+      "vendor": ["Vendor Product Security Testing", "Interested in a Vendor Product Security Review (from $3,500).\nProduct / version:\nDecision deadline:\n"],
+      "detection": ["Detection Engineering & SOC Build-out", "Interested in a Wazuh / Elastic SIEM build & handover (from $4,000).\nEndpoints / log sources:\nTarget timeline:\n"],
+      "vuln-research": ["Vulnerability Research & Exploit Development", "Interested in vulnerability research / reverse engineering.\nTarget software or protocol:\nTimeline:\n"],
+      "oss-audit": ["Open-Source Security Audits", "Interested in an open-source dependency or repository audit.\nRepo URL / stack:\nTimeline:\n"],
+      "tooling": ["Custom Pentesting Tools", "Interested in custom tooling / module development.\nWhat it needs to do:\nLanguage / environment:\n"],
+      "partner": ["White-Label / MSP / Agency Partnership", "Interested in partnering for client security audits, hardening, or Wazuh monitoring.\nCompany type & typical client stack:\n"],
+      "retainer": ["Detection Engineering & SOC Build-out", "Interested in ongoing support, maintenance, or monitoring.\nTools / environment:\n"]
+    };
+    var entry = map[offer];
+    if (!entry) return;
+    for (var i = 0; i < select.options.length; i++) {
+      if (select.options[i].text === entry[0] || select.options[i].value === entry[0]) {
+        select.selectedIndex = i;
+        break;
+      }
+    }
+    if (msg && !msg.value.trim()) msg.value = entry[1];
+  })();
+
+  /* one-click copy buttons (e.g. copy email address) */
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var val = btn.getAttribute("data-copy") || "";
+      var original = btn.textContent;
+      var done = function () {
+        btn.textContent = af ? "Gekopieer ✓" : "Copied ✓";
+        setTimeout(function () { btn.textContent = original; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(done).catch(function () {
+          window.prompt(af ? "Kopieer hierdie adres:" : "Copy this address:", val);
+        });
+      } else {
+        window.prompt(af ? "Kopieer hierdie adres:" : "Copy this address:", val);
+      }
+    });
+  });
+
   /* forms — mailto compose by default; Formspree/Web3Forms if data-endpoint set.
      Works for any <form data-mailto="addr" data-subject="…"> (contact + facts). */
 
@@ -341,7 +388,7 @@
   var forms = document.querySelectorAll("form[data-mailto]");
   Array.prototype.forEach.call(forms, function (form) {
     var status = form.querySelector(".form-status");
-    var to = form.getAttribute("data-mailto") || "stephanbotesIT@proton.me";
+    var to = form.getAttribute("data-mailto") || "stephan@cybersec.org.za";
     var subjectBase = form.getAttribute("data-subject") || "Website enquiry";
 
     /* Honeypot: a real person never fills this in, a scraper bot fills everything.

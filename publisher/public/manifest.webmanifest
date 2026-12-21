@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Cyber Sec Research Publisher",
+  "short_name": "Cyber Sec Publisher",
+  "description": "Draft and publish Cyber Sec research reports.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1321",
+  "theme_color": "#101a2a",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "share_target": {
+    "action": "/import",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        { "name": "files", "accept": [".md", ".markdown", ".txt", ".pdf", "text/markdown", "text/plain", "application/pdf"] }
+      ]
+    }
+  }
+}

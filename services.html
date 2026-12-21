@@ -55,7 +55,7 @@
 <!-- Fonts: Chakra Petch (display, tactical) · JetBrains Mono (terminal) · IBM Plex Sans (body) -->
 <!-- Self-hosted fonts: @font-face lives at the top of styles.css. -->
 
-<link rel="stylesheet" href="assets/styles.css?v=66781566" />
+<link rel="stylesheet" href="assets/styles.css?v=1d24268e" />
 
 <!-- Structured data: ServicePage + Services -->
 <script type="application/ld+json">
@@ -288,7 +288,7 @@ vuln-research  ·  oss-audits  ·  vendor-testing  ·  detection-engineering
       <div class="svc-grid">
 
         <!-- 01 — Code Auditing & Hardening -->
-        <article class="card svc reveal">
+        <article class="card svc reveal" id="code-auditing-and-hardening">
           <span class="svc-num">01</span>
           <span class="reticle" aria-hidden="true"></span>
           <h3>Code Auditing &amp; Hardening</h3>
@@ -298,10 +298,15 @@ vuln-research  ·  oss-audits  ·  vendor-testing  ·  detection-engineering
             <li>Secure baselines &amp; host/service hardening</li>
             <li>Re-test after fixes</li>
           </ul>
+          <p class="svc-meta">Starting price: <strong>from $1,800 USD</strong> (Code Audit Sprint)</p>
+          <div class="svc-actions">
+            <a class="svc-link" href="/code-security-audit">Full audit details →</a>
+            <a class="svc-link" href="/contact?offer=code-audit">Request quote →</a>
+          </div>
         </article>
 
         <!-- 02 — Custom Pentesting Tools -->
-        <article class="card svc reveal">
+        <article class="card svc reveal" id="pentesting-tools">
           <span class="svc-num">02</span>
           <span class="reticle" aria-hidden="true"></span>
           <h3>Custom Pentesting Tools</h3>
@@ -311,10 +316,15 @@ vuln-research  ·  oss-audits  ·  vendor-testing  ·  detection-engineering
             <li>Memory-safe, maintainable code</li>
             <li>You keep the source</li>
           </ul>
+          <p class="svc-meta">Starting price: <strong>from $299–$499 USD</strong> (existing tool support) · custom quoted</p>
+          <div class="svc-actions">
+            <a class="svc-link" href="/store#offensive">Browse tooling →</a>
+            <a class="svc-link" href="/contact?offer=tooling">Discuss a build →</a>
+          </div>
         </article>
 
         <!-- 03 — Vulnerability Research & Exploit Development -->
-        <article class="card svc reveal">
+        <article class="card svc reveal" id="vuln-research">
           <span class="svc-num">03</span>
           <span class="reticle" aria-hidden="true"></span>
           <h3>Vulnerability Research &amp; Exploit Development</h3>
@@ -324,10 +334,15 @@ vuln-research  ·  oss-audits  ·  vendor-testing  ·  detection-engineering
             <li>Reverse engineering &amp; protocol analysis</li>
             <li>Reproducible PoCs &amp; working exploits</li>
           </ul>
+          <p class="svc-meta">Starting price: <strong>quoted per scope</strong></p>
+          <div class="svc-actions">
+            <a class="svc-link" href="/vulnerability-research">Research approach →</a>
+            <a class="svc-link" href="/contact?offer=vuln-research">Scope research →</a>
+          </div>
         </article>
 
         <!-- 04 — Open-Source Security Audits -->
-        <article class="card svc reveal">
+        <article class="card svc reveal" id="oss-audits">
           <span class="svc-num">04</span>
           <span class="reticle" aria-hidden="true"></span>
           <h3>Open-Source Security Audits</h3>
@@ -337,10 +352,14 @@ vuln-research  ·  oss-audits  ·  vendor-testing  ·  detection-engineering
             <li>Reverse engineering &amp; protocol analysis</li>
             <li>Reproducible PoCs &amp; upstream-ready fixes</li>
           </ul>
+          <p class="svc-meta">Starting price: <strong>from $1,800 USD</strong></p>
+          <div class="svc-actions">
+            <a class="svc-link" href="/contact?offer=oss-audit">Request OSS audit →</a>
+          </div>
         </article>
 
         <!-- 05 — Vendor Product Security Testing -->
-        <article class="card svc reveal">
+        <article class="card svc reveal" id="vendor-testing">
           <span class="svc-num">05</span>
           <span class="reticle" aria-hidden="true"></span>
           <h3>Vendor Product Security Testing</h3>
@@ -350,10 +369,14 @@ vuln-research  ·  oss-audits  ·  vendor-testing  ·  detection-engineering
             <li>Protocol &amp; binary analysis</li>
             <li>Clear go/no-go reporting</li>
           </ul>
+          <p class="svc-meta">Starting price: <strong>from $3,500 USD</strong></p>
+          <div class="svc-actions">
+            <a class="svc-link" href="/contact?offer=vendor">Book vendor review →</a>
+          </div>
         </article>
 
         <!-- 06 — Detection Engineering & SOC Build-out -->
-        <article class="card svc reveal">
+        <article class="card svc reveal" id="detection-engineering">
           <span class="svc-num">06</span>
           <span class="reticle" aria-hidden="true"></span>
           <h3>Detection Engineering &amp; SOC Build-out</h3>
@@ -364,8 +387,83 @@ vuln-research  ·  oss-audits  ·  vendor-testing  ·  detection-engineering
             <li>DFIR &amp; alerting automation</li>
             <li>Built, documented &amp; handed over</li>
           </ul>
+          <p class="svc-meta">Starting price: <strong>from $4,000 USD</strong> (full build &amp; handover)</p>
+          <div class="svc-actions">
+            <a class="svc-link" href="/store#defense">See SIEM tooling →</a>
+            <a class="svc-link" href="/contact?offer=detection">Scope SIEM build →</a>
+          </div>
         </article>
 
+      </div>
+
+      <article class="card partner-card reveal">
+        <div>
+          <span class="offer-tag">For MSPs &amp; dev agencies</span>
+          <h3>White-label security partner</h3>
+          <p>Add manual audits, hardening, pentesting, and Wazuh SIEM builds to your service line without hiring a full-time engineer. Fixed-scope quotes, clean reporting, direct engineer access.</p>
+        </div>
+        <a class="btn btn-primary" href="/contact?offer=partner">Discuss partnership <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── pricing table ───────────────────────── -->
+  <section class="section" id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker">// starting prices</p>
+        <h2 id="pricing-h">At-a-glance pricing &amp; deliverables.</h2>
+        <p class="section-sub">Starting points in USD for fixed-scope engagements. South African clients can request quotes in ZAR by email or brief.</p>
+      </header>
+      <div class="price-scroll reveal">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>Engagement</th>
+              <th>Best for</th>
+              <th>Included</th>
+              <th>From (USD)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Code Audit — Sprint</td>
+              <td>Startups, SaaS &amp; dev teams</td>
+              <td>Manual review, PoCs, fixes + retest</td>
+              <td>$1,800</td>
+              <td><a href="/contact?offer=code-audit">Book →</a></td>
+            </tr>
+            <tr>
+              <td>Web App Pentest</td>
+              <td>Pre-launch &amp; customer reviews</td>
+              <td>OWASP manual test, report + retest</td>
+              <td>$2,500</td>
+              <td><a href="/contact?offer=pentest">Book →</a></td>
+            </tr>
+            <tr>
+              <td>Vendor Product Review</td>
+              <td>IT &amp; procurement teams</td>
+              <td>Black/white-box test, go/no-go memo</td>
+              <td>$3,500</td>
+              <td><a href="/contact?offer=vendor">Book →</a></td>
+            </tr>
+            <tr>
+              <td>Detection &amp; SOC Build</td>
+              <td>Teams owning their monitoring</td>
+              <td>Wazuh/Elastic build, docs &amp; handover</td>
+              <td>$4,000</td>
+              <td><a href="/contact?offer=detection">Book →</a></td>
+            </tr>
+            <tr>
+              <td>Tool Support &amp; Customisation</td>
+              <td>Teams using our OSS tools</td>
+              <td>Setup, tuning &amp; priority fixes</td>
+              <td>$149–$499</td>
+              <td><a href="/store">Store →</a></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -407,7 +505,7 @@ vuln-research  ·  oss-audits  ·  vendor-testing  ·  detection-engineering
       <a href="/contact">Contact</a>
     </nav>
     <div class="footer-meta">
-      <a href="mailto:stephanbotesIT@proton.me">stephanbotesIT@proton.me</a>
+      <a href="mailto:stephan@cybersec.org.za">stephan@cybersec.org.za</a>
       <a href="/.well-known/security.txt">security.txt</a>
       <span>&copy; <span id="year">2026</span> Cyber Sec. Authorized testing only.</span>
     </div>
@@ -416,6 +514,6 @@ vuln-research  ·  oss-audits  ·  vendor-testing  ·  detection-engineering
 
 <a class="to-top" href="#top" aria-label="Back to top">&uarr;</a>
 
-<script src="assets/main.js?v=eeefd7b5" defer></script>
+<script src="assets/main.js?v=1c09879e" defer></script>
 </body>
 </html>

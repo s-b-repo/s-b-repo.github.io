@@ -46,7 +46,7 @@
 
 <!-- Self-hosted fonts: @font-face lives at the top of styles.css. -->
 
-<link rel="stylesheet" href="assets/styles.css?v=66781566" />
+<link rel="stylesheet" href="assets/styles.css?v=1d24268e" />
 
 <script type="application/ld+json">
 {
@@ -57,6 +57,8 @@
       "@id": "https://cybersec.org.za/#org",
       "name": "Cyber Sec",
       "alternateName": "Cyber Sec",
+      "legalName": "Sentinel Cyber Solutions (Pty) Ltd",
+      "identifier": { "@type": "PropertyValue", "propertyID": "CIPC", "value": "2026/816899/07" },
       "url": "https://cybersec.org.za/",
       "logo": "https://cybersec.org.za/assets/og-image.png",
       "description": "Cybersecurity practice — custom pentesting tools, vulnerability research and exploit development, code and open-source audits, vendor product security testing, and project-based detection engineering.",
@@ -64,7 +66,7 @@
         {
           "@type": "ContactPoint",
           "contactType": "sales",
-          "email": "stephanbotesIT@proton.me",
+          "email": "stephan@cybersec.org.za",
           "availableLanguage": ["English", "Afrikaans"],
           "hoursAvailable": {
             "@type": "OpeningHoursSpecification",
@@ -162,29 +164,42 @@
         <h2 id="contact-h">Reach us directly.</h2>
         <p class="section-sub">A direct line to the person who will scope, price, and deliver your engagement — not an intake form that disappears into a queue.</p>
 
-        <!--<a class="contact-mail" href="mailto:stephanbotesIT@proton.me?subject=Security%20engagement%20enquiry">
+        <!--<a class="contact-mail" href="mailto:stephan@cybersec.org.za?subject=Security%20engagement%20enquiry">
           <span class="contact-mail-ico" aria-hidden="true">&#9993;</span>
-          <span><b>stephanbotesIT@proton.me</b><small>Encrypted communication · replies within 1–2 business days</small></span>
+          <span><b>stephan@cybersec.org.za</b><small>Direct business email · replies within 1–2 business days</small></span>
         </a>-->
 
-        <a class="contact-mail" href="mailto:stephanbotesIT@proton.me">
+        <a class="contact-mail" href="mailto:stephan@cybersec.org.za">
           <span class="contact-mail-ico" aria-hidden="true">&#9993;</span>
-          <span><b>stephanbotesIT@proton.me</b><small>Encrypted communication · replies within 1–2 business days</small></span>
+          <span><b>stephan@cybersec.org.za</b><small>Direct business email · replies within 1–2 business days</small></span>
         </a>
+        <div class="inline-actions">
+          <button class="btn btn-ghost btn-sm" type="button" data-copy="stephan@cybersec.org.za">Copy email address</button>
+        </div>
 
+        <ol class="next-steps" aria-label="What happens next">
+          <li><b>01</b><span>Send a short brief — target stack, goal, and deadline is enough.</span></li>
+          <li><b>02</b><span>We reply within 1–2 business days with written scope and a fixed quote (USD or ZAR).</span></li>
+          <li><b>03</b><span>Nothing is tested until written authorization and scope are signed.</span></li>
+        </ol>
 
         <div class="office-grid">
           <div class="card office-card">
             <p>Remote-first · South Africa (SAST / UTC+2) · serving clients worldwide</p>
+            <p class="entity-line"><strong>Sentinel Cyber Solutions (Pty) Ltd</strong><br>CIPC Reg: 2026/816899/07</p>
           </div>
         </div>
 
         <p class="contact-note">Authorized testing only. We require written authorization before any assessment begins. All communications are treated as confidential.</p>
       </div>
 
-      <!-- right: contact form -->
+      <!-- right: contact form (live via Web3Forms -> stephanbotes0@gmail.com) -->
       <form class="contact-form card reveal" id="brief-form"
-            data-mailto="stephanbotesIT@proton.me" data-subject="Security engagement enquiry">
+            data-mailto="stephan@cybersec.org.za" data-subject="Security engagement enquiry"
+            data-endpoint="https://api.web3forms.com/submit">
+        <input type="hidden" name="access_key" value="e7f25432-ae50-4919-8d1b-d451c5df7eb6" />
+        <input type="hidden" name="subject" value="New Cyber Sec engagement enquiry" />
+        <input type="hidden" name="from_name" value="Cyber Sec Website" />
         <div class="field-row">
           <div class="field">
             <label for="f-name">Name <span class="opt">(required)</span></label>
@@ -209,12 +224,15 @@
             <label for="f-type">Engagement Type</label>
             <select id="f-type" name="engagement" required>
               <option value="" disabled selected>Select engagement type…</option>
+              <option>Code Audit — Sprint (from $1,800)</option>
+              <option>Web App Pentest — Fixed Scope (from $2,500)</option>
               <option>Custom Pentesting Tools</option>
               <option>Vulnerability Research &amp; Exploit Development</option>
               <option>Code Audits</option>
               <option>Open-Source Security Audits</option>
               <option>Vendor Product Security Testing</option>
               <option>Detection Engineering &amp; SOC Build-out</option>
+              <option>White-Label / MSP / Agency Partnership</option>
               <option>Not sure — need guidance</option>
             </select>
           </div>
@@ -241,6 +259,7 @@
           </label>
         </div>
         <button class="btn btn-primary btn-block" type="submit">Send enquiry <span aria-hidden="true">&rarr;</span></button>
+        <p class="form-hint">Submits directly — no mail app needed. Prefer direct email? Copy the address on the left.</p>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -278,7 +297,7 @@
       <a href="/contact">Contact</a>
     </nav>
     <div class="footer-meta">
-      <a href="mailto:stephanbotesIT@proton.me">stephanbotesIT@proton.me</a>
+      <a href="mailto:stephan@cybersec.org.za">stephan@cybersec.org.za</a>
       <a href="/.well-known/security.txt">security.txt</a>
       <span>&copy; <span id="year">2026</span> Cyber Sec. Authorized testing only.</span>
     </div>
@@ -287,6 +306,6 @@
 
 <a class="to-top" href="#top" aria-label="Back to top">&uarr;</a>
 
-<script src="assets/main.js?v=eeefd7b5" defer></script>
+<script src="assets/main.js?v=1c09879e" defer></script>
 </body>
 </html>

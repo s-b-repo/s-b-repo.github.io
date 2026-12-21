@@ -3,3 +3,7 @@ deploy.sh
 .wrangler/
 __pycache__/
 *.pyc
+publisher/node_modules/
+publisher/dist/
+.dev.vars*
+agegroup.co.za/

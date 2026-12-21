@@ -107,7 +107,7 @@ export function footer(lang) {
 ${links}
     </nav>
     <div class="footer-meta">
-      <a href="mailto:stephanbotesIT@proton.me">stephanbotesIT@proton.me</a>
+      <a href="mailto:stephan@cybersec.org.za">stephan@cybersec.org.za</a>
       <a href="/.well-known/security.txt">security.txt</a>
       <span>&copy; <span id="year">2026</span> Cyber Sec. ${af ? "Slegs gemagtigde toetsing." : "Authorized testing only."}</span>
     </div>

@@ -6,7 +6,7 @@
   <link rel="self" href="https://cybersec.org.za/feed.xml" />
   <updated>2026-11-27T13:58:00.000Z</updated>
   <id>https://cybersec.org.za/feed.xml</id>
-  <author><name>Stephan Botes</name><email>stephanbotesIT@proton.me</email></author>
+  <author><name>Stephan Botes</name><email>stephan@cybersec.org.za</email></author>
   <!-- published-research:start -->
   <entry>
     <title>Layer-by-Layer SSD Streaming with Peregrine</title>

@@ -1,0 +1,15 @@
+[
+  {
+    "title": "Layer-by-Layer SSD Streaming with Peregrine",
+    "author": "Stephan Botes",
+    "slug": "peregrine",
+    "date": "2026-11-27",
+    "summary": "Peregrine distributes whole transformer layers across SSDs and reads ahead while the current layer runs. This report traces the development implementation and reviews an earlier GLM-5.2 expert-streaming benchmark.",
+    "afTitle": "Peregrine lees transformatorlae vanaf verskeie SSD’s",
+    "afSummary": "Peregrine versprei volledige transformatorlae oor verskeie SSD’s en lees vooruit terwyl die huidige laag bereken word. Die verslag beskryf die implementering en bespreek ’n vroeëre toets met GLM-5.2.",
+    "sourceUrl": "https://github.com/s-b-repo/peregrine",
+    "pdf": true,
+    "revision": "365c2e36-7e18-4619-b348-b7244b183564",
+    "updatedAt": "2026-11-27T13:58:00.000Z"
+  }
+]

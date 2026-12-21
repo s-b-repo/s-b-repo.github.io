@@ -10,9 +10,11 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -65,6 +67,8 @@ jobs:
           PY
 
       - name: Commit if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet -- assets/rates.js; then
             echo "rates unchanged — nothing to commit"
@@ -72,6 +76,8 @@ jobs:
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/rates.js
+          node tools/sync-site.mjs
+          git add -u
           git commit -m "chore: refresh currency rates"
           git push
+          gh workflow run publish-site.yml --ref main

@@ -1,7 +1,7 @@
 # Cyber Sec — vulnerability disclosure policy (RFC 9116)
 # https://cybersec.org.za/.well-known/security.txt
 
-Contact: mailto:stephanbotesIT@proton.me
+Contact: mailto:stephan@cybersec.org.za
 Contact: https://cybersec.org.za/contact
 
 # Update this before the date passes — an expired security.txt is treated as invalid.

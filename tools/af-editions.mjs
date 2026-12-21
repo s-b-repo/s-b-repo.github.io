@@ -160,7 +160,10 @@ const factsForm = `  <section class="section section-alt" id="share" aria-labell
         <h2 id="share-h">Deel ’n probleem uit jou eie werk</h2>
         <p class="section-sub">Vertel ons van ’n oudit, aanstellingsproses of sekuriteitsmaatreël wat in die praktyk misluk het. Ons kan ’n bydrae anoniem publiseer, tensy jy anders aandui.</p>
       </div>
-      <form class="contact-form card reveal" data-mailto="stephanbotesIT@proton.me" data-subject="Kubersekuriteitsprobleem">
+      <form class="contact-form card reveal" data-mailto="stephan@cybersec.org.za" data-subject="Kubersekuriteitsprobleem" data-endpoint="https://api.web3forms.com/submit">
+        <input type="hidden" name="access_key" value="e7f25432-ae50-4919-8d1b-d451c5df7eb6" />
+        <input type="hidden" name="subject" value="Kubersekuriteitsprobleem (AF)" />
+        <input type="hidden" name="from_name" value="Cyber Sec Website" />
         <div class="field"><label for="s-name">Naam (opsioneel)</label><input id="s-name" name="name" autocomplete="name" /></div>
         <div class="field"><label for="s-email">E-pos (opsioneel)</label><input id="s-email" name="email" type="email" autocomplete="email" /></div>
         <div class="field"><label for="s-msg">Jou ervaring</label><textarea id="s-msg" name="message" rows="7" required></textarea></div>

@@ -1,0 +1,19 @@
+{
+  "name": "cybersec-publisher",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "python3 -m http.server --bind 127.0.0.1 --directory dist 8788",
+    "deploy": "npm run build && npx --yes wrangler@4.158.0 deploy",
+    "test": "node test/publisher.test.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "15.0.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

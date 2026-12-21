@@ -1,8 +1,6 @@
 # Cyber Sec (website)
 
-A fast, static, SEO-optimised site for **Cyber Sec**,
-an enterprise cybersecurity firm. No build step, no dependencies —
-plain HTML/CSS/JS that drops straight onto **GitHub Pages**.
+A static HTML, CSS and JavaScript website for **Cyber Sec** with English and Afrikaans editions. The primary host is Cloudflare Pages, with GitHub Pages as a mirror. The [research publisher](publisher/README.md) is an installable Linux and Android app backed by Cloudflare Workers and Access MFA.
 
 ```
 .
@@ -19,16 +17,18 @@ plain HTML/CSS/JS that drops straight onto **GitHub Pages**.
 ├── papers/                # downloadable report PDFs
 ├── 404.html               # GitHub Pages custom 404 (noindex, absolute asset paths)
 ├── assets/
-│   ├── styles.css        # all styling (dark "tactical" theme)
-│   ├── main.js           # canvases, reveals, mobile nav, terminal typing, forms
+│   ├── styles.css        # theme, typography and responsive layout
+│   ├── main.js           # motion, mobile navigation, pricing and forms
 │   ├── favicon.svg       # favicon
 │   ├── fonts/            # self-hosted woff2 (preloaded in every page head)
 │   └── og-image.png      # 1200×630 social share card
 ├── .well-known/
 │   └── security.txt      # RFC 9116 disclosure policy — keep Expires in the future
 ├── robots.txt
-├── feed.xml              # Atom feed — pinged by readers; update when adding an article
-├── sitemap.xml           # must list every indexable page (25 URLs incl. feed.xml)
+├── af/                   # Afrikaans editions of the main sections
+├── publisher/            # installable editor and Cloudflare Worker
+├── feed.xml              # Atom feed
+├── sitemap.xml           # public pages and downloadable research
 ├── d36cc885471936f7a89115da13f8df68.txt   # IndexNow key file (see §9)
 ├── .nojekyll             # serve files as-is (skip Jekyll)
 ├── CNAME                 # custom domain
@@ -39,27 +39,9 @@ plain HTML/CSS/JS that drops straight onto **GitHub Pages**.
 
 ---
 
-## 1. Deploy to GitHub Pages (5 minutes)
+## 1. Public site deployment
 
-1. Create a new repository for your site.
-2. Put these files in the repo root and push:
-   ```bash
-   git init && git add . && git commit -m "Launch site"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-ORG/YOUR-REPO.git
-   git push -u origin main
-   ```
-3. On GitHub: **Settings → Pages → Build and deployment → Source: "Deploy from a
-   branch" → Branch: `main` / `(root)` → Save.**
-4. Your site goes live in ~1 minute.
-
-### Custom domain (optional, recommended for SEO/branding)
-1. Buy a domain (e.g. `cybersec.org.za`).
-2. `mv CNAME.example CNAME` and put your bare domain inside it.
-3. In your DNS, add the GitHub Pages records (A records to GitHub's IPs +
-   a `www` CNAME to your GitHub Pages domain) — see GitHub's
-   *"Managing a custom domain"* docs.
-4. Settings → Pages → Custom domain → enter the domain → **Enforce HTTPS**.
+The `Publish Cyber Sec site` workflow validates the generated layout, stages public files and deploys them to both hosts when `main` changes. The publisher setup covers the GitHub Pages source and the Cloudflare Pages credentials. [Publisher setup](publisher/README.md#first-deployment)
 
 ---
 
@@ -99,11 +81,10 @@ That's it — `main.js` will POST submissions there as JSON and show a success m
 
 ## 4. Editing content
 
-- **Services / solutions / about**: edit the matching `<section>` in each HTML
-  file — they're plain, well-commented HTML.
-- **Colours / fonts**: change the CSS variables at the top of `assets/styles.css`
-  (`--acc` is the accent colour; fonts are loaded from Google Fonts in the
-  `<head>`).
+- Edit English page content in its HTML file. The original Afrikaans home, services and contact editions live in `af/`. Edit the seven other Afrikaans editions in `tools/af-editions.mjs`.
+- Edit shared navigation and language routes in `tools/site-layout.mjs`. Run `node tools/sync-site.mjs` to refresh pages and stamp updated CSS and JavaScript. Use `node tools/sync-site.mjs --check` to verify the generated files.
+- Edit theme colours and typography in `assets/styles.css`. The fonts are served from `assets/fonts/`.
+- Use the [research publisher](publisher/README.md) to publish reports and update both research indexes and discovery files.
 - **Social card**: edit the source SVG and re-export:
   ```bash
   magick -density 144 -background "#080c0e" assets/og-image.svg -resize 1200x630 assets/og-image.png
@@ -117,25 +98,11 @@ A few files carry values that go stale and produce no error when they do:
 
 - **`.well-known/security.txt` → `Expires:`** — an expired `security.txt` is treated as
   invalid by tooling. Bump it once a year.
-- **`sitemap.xml`** — hand-maintained. Adding a page without adding a `<url>` entry is
-  invisible until you notice the page never gets indexed (`facts.html` was missing this way).
-  Quick check: `grep -c '<url>' sitemap.xml` should equal `ls *.html | wc -l` − 5 (the noindex
-  `404.html` + the four noindex legal pages) **+ 1** for `feed.xml` **+ 1** per paper PDF
-  listed (the root URL stands in for `index.html`). Today: 31 − 5 + 3 = 29.
+- Add manually authored public pages to `sitemap.xml`. The publisher updates its research entries, and `node tools/sync-site.mjs` refreshes the generated Afrikaans entries.
 - **The FAQ on `index.html`** exists twice — once as visible `<details>` markup and once as
   `FAQPage` JSON-LD. Google requires the answers to be visible on the page, so **edit both
   or neither**.
-- **Nav breakpoint** — `900px` in `assets/styles.css` and `(min-width: 901px)` in
-  `assets/main.js` must stay in step, or the hamburger and the desktop nav disagree.
-- **Asset stamps.** The domain is behind Cloudflare: HTML is `cf-cache-status: DYNAMIC`
-  (never cached) but assets return `HIT` with `max-age=14400`. For four hours after a
-  deploy, visitors otherwise get new HTML paired with old CSS/JS — which is how moving
-  `@font-face` into `styles.css` briefly left the live site rendering in system fonts.
-  **Run `python3 tools/stamp-assets.py` after touching anything in `assets/` and before
-  committing.** It is idempotent.
-- **The `lite` device gate** in `assets/main.js` and the `@media (pointer:coarse) and
-  (max-width:1023px)` rule hiding `#bg-canvas` describe the same set of devices. Change one
-  and change the other, or phones will composite a full-screen canvas nothing draws to.
+- Keep the `1080px` navigation breakpoint in `assets/styles.css` and `assets/main.js` in sync. After changing shared assets, run `node tools/sync-site.mjs` to refresh their cache stamps.
 
 ---
 
@@ -214,7 +181,7 @@ Regulation 4 require registration with the Regulator via its eServices portal be
 up the duties. **That obligation is unaffected by anything on this website.**
 
 **To publish once those are filled:** remove the `noindex` meta from all four, add them to
-`sitemap.xml`, add footer links, and run `python3 tools/stamp-assets.py`.
+`sitemap.xml`, add footer links to `tools/site-layout.mjs`, and run `node tools/sync-site.mjs`.
 
 Two known gaps recorded on purpose:
 - **No physical address.** ECTA s43(1)(c) requires one from anyone offering goods or services
@@ -229,9 +196,7 @@ deliberately does not quote amounts, since they are revised by regulation.
 ## 8. SEO checklist (already done)
 
 - Descriptive `<title>` + meta description + canonical
-- **hreflang cluster on every page** (`en`, `en-ZA`, `x-default`) — one URL serves
-  every region; there are deliberately **no per-country doorway pages** (a Google
-  manual-action magnet). Rankings abroad come from content + backlinks, not geo pages.
+- English pages use `en`, `en-ZA` and `x-default` alternates. The ten bilingual sections also link to their reciprocal Afrikaans editions with `hreflang="af"`. Individual English reports, articles and products link to their Afrikaans section overview through the language switcher.
 - Open Graph + Twitter Card with a 1200x630 image, `og:locale` + `en_US`/`en_GB` alternates
 - Articles carry `article:published_time` and `BreadcrumbList`; store pages carry
   `Product` + `Offer` (real prices) + `BreadcrumbList`. **Never add `aggregateRating`

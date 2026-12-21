@@ -15,6 +15,9 @@ def stage(destination: Path) -> None:
         if path.suffix in {".css", ".js", ".png", ".svg", ".woff2"}
     ]
     published_files = pages + assets + list((ROOT / "papers").glob("*.pdf"))
+    # Need for Kassie's paid adverts: the sponsor list the game reads, and the advertisers' pictures.
+    ads = ROOT / "need-for-kassie" / "ads"
+    published_files += [ads / "sponsors.json"] + list(ads.glob("*.webp"))
     published_files.extend(ROOT / name for name in (
         ".nojekyll", "_headers", ".well-known/security.txt", "feed.xml", "llms.txt", "robots.txt",
         "sitemap.xml", "d36cc885471936f7a89115da13f8df68.txt",

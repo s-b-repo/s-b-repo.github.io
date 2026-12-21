@@ -11,3 +11,8 @@
 # Version-stamped assets (?v=hash) can be cached forever and busted by URL.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Need for Kassie's sponsor list and advert pictures: changed by hand when a campaign starts or ends, read by
+# the game every 10 minutes. Short-lived, so a booking shows within minutes.
+/need-for-kassie/ads/*
+  Cache-Control: public, max-age=300

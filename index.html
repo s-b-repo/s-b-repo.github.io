@@ -63,7 +63,7 @@
 <!-- Fonts: Chakra Petch (display) · JetBrains Mono (terminal) · IBM Plex Sans (body) -->
 <!-- Self-hosted fonts: @font-face lives at the top of styles.css. -->
 
-<link rel="stylesheet" href="assets/styles.css?v=66781566" />
+<link rel="stylesheet" href="assets/styles.css?v=1d24268e" />
 
 <!-- Structured data: Organization + ProfessionalService + WebSite -->
 <script type="application/ld+json">
@@ -81,8 +81,8 @@
       "logo": "https://cybersec.org.za/assets/favicon.png",
       "image": "https://cybersec.org.za/assets/og-image.png",
       "founder": { "@type": "Person", "name": "Stephan Botes" },
-      "contactPoint": { "@type": "ContactPoint", "email": "stephanbotesIT@proton.me", "contactType": "sales", "areaServed": ["South Africa", "Worldwide"], "availableLanguage": ["English", "Afrikaans"] },
-      "email": "stephanbotesIT@proton.me",
+      "contactPoint": { "@type": "ContactPoint", "email": "stephan@cybersec.org.za", "contactType": "sales", "areaServed": ["South Africa", "Worldwide"], "availableLanguage": ["English", "Afrikaans"] },
+      "email": "stephan@cybersec.org.za",
       "description": "South African security practice delivering manual code and security audits, open-source and vendor product audits, vulnerability research and exploit development, and project-based detection engineering.",
       "areaServed": [{ "@type": "Country", "name": "South Africa" }, "Worldwide"],
       "sameAs": ["https://github.com/s-b-repo"],
@@ -93,7 +93,7 @@
       "@id": "https://cybersec.org.za/#service",
       "name": "Cyber Sec",
       "url": "https://cybersec.org.za/",
-      "email": "stephanbotesIT@proton.me",
+      "email": "stephan@cybersec.org.za",
       "areaServed": [{ "@type": "Country", "name": "South Africa" }, "Worldwide"],
       "priceRange": "$$$",
       "serviceType": ["Code Auditing & Hardening","Custom Pentesting Tools","Vulnerability Research & Exploit Development","Open-Source Security Audits","Vendor Product Security Testing","Detection Engineering & SOC Build-out"],
@@ -147,6 +147,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Software teams, product vendors, and organisations that need hands-on offensive security and detection engineering. Every engagement is scoped to your specific stack and threat model."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do pricing and engagement timelines work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fixed-scope engagements start from $1,800 for a Code Audit Sprint, $2,500 for a Web App Pentest, $3,500 for a Vendor Product Review, and $4,000 for a Wazuh/Elastic detection build and handover. You receive a written fixed quote and timeline within 1–2 business days, and every audit includes a retest after fixes."
           }
         },
         {
@@ -233,16 +241,17 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow reveal"><span class="blip"></span> South African Security &amp; Code Audit Specialists</p>
-        <h1 class="reveal">Code &amp; security audits in South Africa.<br><span class="hl">Predict before the breach.</span></h1>
-        <p class="lede reveal"><strong>Cyber Sec</strong> is a South African security practice delivering manual code and security audits, open-source and vendor product audits, vulnerability research and exploit development, and detection engineering — for South African and international organizations that cannot afford compromise. We operate with precision, discretion, and a singular focus: proving where you're exposed, then helping you close it.</p>
+        <h1 class="reveal">Code &amp; security audits in South Africa.<br><span class="hl">Find the gaps before attackers do.</span></h1>
+        <p class="lede reveal"><strong>Cyber Sec</strong> helps businesses, software teams, and IT providers catch critical security flaws before launch or breach. Manual source-code audits, web app pentesting, hardening, and Wazuh/Elastic detection stacks — scoped in writing, fixed price, plain-language fixes.</p>
         <div class="hero-cta reveal">
-          <a class="btn btn-primary" href="/contact">Request a consultation <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="/services">Explore services</a>
+          <a class="btn btn-primary" href="/contact">Get a fixed quote <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#offers">See starting prices</a>
         </div>
+        <p class="hero-entity reveal">Operated by <strong>Sentinel Cyber Solutions (Pty) Ltd</strong> · CIPC 2026/816899/07 · Remote worldwide &amp; South Africa</p>
         <ul class="hero-stats reveal" aria-label="At a glance">
           <li><b>156+</b><span>vulnerabilities discovered</span></li>
-          <li><b>5</b><span>confirmed breaches exploited</span></li>
-          <li><b>280+</b><span>open-source security tools</span></li>
+          <li><b>5</b><span>critical breach paths proven</span></li>
+          <li><b>200+</b><span>original GitHub repos</span></li>
           <li><b>7</b><span>organizations indirectly secured</span></li>
         </ul>
       </div>
@@ -298,6 +307,10 @@
             <li>Secure baselines &amp; hardening</li>
             <li>Severity, impact &amp; remediation</li>
           </ul>
+          <div class="svc-actions">
+            <a class="svc-link" href="/code-security-audit">How code audits work →</a>
+            <a class="svc-link" href="/contact?offer=code-audit">Request quote →</a>
+          </div>
         </article>
 
         <article class="card svc reveal">
@@ -310,6 +323,10 @@
             <li>Memory-safe, maintainable code</li>
             <li>You keep the source</li>
           </ul>
+          <div class="svc-actions">
+            <a class="svc-link" href="/store#offensive">Browse tools →</a>
+            <a class="svc-link" href="/contact?offer=tooling">Discuss a build →</a>
+          </div>
         </article>
 
         <article class="card svc reveal">
@@ -322,6 +339,10 @@
             <li>Protocol &amp; binary analysis</li>
             <li>Clear go/no-go reporting</li>
           </ul>
+          <div class="svc-actions">
+            <a class="svc-link" href="/services#vendor-testing">See details →</a>
+            <a class="svc-link" href="/contact?offer=vendor">Book a review →</a>
+          </div>
         </article>
 
         <article class="card svc reveal">
@@ -334,12 +355,125 @@
             <li>Reverse engineering &amp; protocol analysis</li>
             <li>Reproducible PoCs &amp; working exploits</li>
           </ul>
+          <div class="svc-actions">
+            <a class="svc-link" href="/vulnerability-research">Explore research →</a>
+            <a class="svc-link" href="/contact?offer=vuln-research">Scope research →</a>
+          </div>
         </article>
       </div>
 
       <div class="tools-foot reveal">
-        <a class="btn btn-ghost" href="/services">View all services <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/services">View all 6 services &amp; pricing <span aria-hidden="true">→</span></a>
       </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── fixed-price offers ───────────────────────── -->
+  <section class="section section-alt" id="offers" aria-labelledby="offers-h">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker">// clear starting prices</p>
+        <h2 id="offers-h">Start with a fixed-scope engagement.</h2>
+        <p class="section-sub">No vague retainers or hidden hourly billing. Pick the package closest to what you need and we'll confirm exact scope and price in writing within 1–2 business days.</p>
+      </header>
+
+      <div class="offer-grid">
+        <article class="card offer-card reveal">
+          <div class="offer-top">
+            <span class="offer-tag">Most popular · startups &amp; devs</span>
+            <span class="offer-price">from $1,800 <small>USD</small></span>
+          </div>
+          <h3>Code Audit — Sprint</h3>
+          <p>Time-boxed, manual review of one service, API, or module before launch. Ideal for teams shipping fast who want real findings, not scanner noise.</p>
+          <ul class="svc-list">
+            <li>Auth, access control, injection &amp; business logic</li>
+            <li>Plain-English fix list + reproducible PoCs</li>
+            <li>Retest included after fixes</li>
+          </ul>
+          <a class="btn btn-primary" href="/contact?offer=code-audit">Book Code Audit Sprint <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card offer-card reveal">
+          <div class="offer-top">
+            <span class="offer-tag">Pre-launch &amp; compliance</span>
+            <span class="offer-price">from $2,500 <small>USD</small></span>
+          </div>
+          <h3>Web App Pentest</h3>
+          <p>Hands-on, OWASP-based testing of a single web application or API so you can pass customer security reviews and catch critical exposure early.</p>
+          <ul class="svc-list">
+            <li>Manual testing across user roles &amp; workflows</li>
+            <li>Executive summary + developer remediation steps</li>
+            <li>One round of retesting included</li>
+          </ul>
+          <a class="btn btn-primary" href="/contact?offer=pentest">Book Web App Pentest <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card offer-card reveal">
+          <div class="offer-top">
+            <span class="offer-tag">Procurement &amp; IT teams</span>
+            <span class="offer-price">from $3,500 <small>USD</small></span>
+          </div>
+          <h3>Vendor Product Review</h3>
+          <p>Independent black-box and white-box assessment of a third-party app, SaaS tool, or appliance before you roll it out into production.</p>
+          <ul class="svc-list">
+            <li>Protocol, auth &amp; binary risk checks</li>
+            <li>Clear go / conditional / no-go decision memo</li>
+            <li>Evidence you can take back to the vendor</li>
+          </ul>
+          <a class="btn btn-primary" href="/contact?offer=vendor">Book Vendor Review <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card offer-card reveal">
+          <div class="offer-top">
+            <span class="offer-tag">No lock-in</span>
+            <span class="offer-price">from $4,000 <small>USD</small></span>
+          </div>
+          <h3>Detection &amp; SOC Build</h3>
+          <p>We deploy, tune, document, and hand over a working Wazuh or Elastic SIEM monitoring stack — yours to keep and run without mandatory monthly fees.</p>
+          <ul class="svc-list">
+            <li>SIEM deployment &amp; log-ingestion pipelines</li>
+            <li>Alerting tuned to reduce false positives</li>
+            <li>Full documentation &amp; team handover</li>
+          </ul>
+          <a class="btn btn-primary" href="/contact?offer=detection">Scope SIEM Build <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+
+      <article class="card partner-card reveal">
+        <div>
+          <span class="offer-tag">For MSPs &amp; dev agencies</span>
+          <h3>Need a security engineer behind the scenes?</h3>
+          <p>We partner white-label with South African IT providers, MSPs, and software agencies to deliver audits, hardening, pentests, and Wazuh setups for your existing clients under clear fixed-scope pricing.</p>
+        </div>
+        <a class="btn btn-ghost" href="/contact?offer=partner">Discuss partnership <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 3 simple steps ───────────────────────── -->
+  <section class="section" aria-labelledby="how-h">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker">// simple process</p>
+        <h2 id="how-h">How an engagement works — in 3 steps.</h2>
+      </header>
+      <ol class="steps steps-3 reveal">
+        <li>
+          <span class="step-n">01 · 2 MIN</span>
+          <h3>Send a short brief</h3>
+          <p>Share what you want tested, your tech stack, and your deadline. No lengthy forms or sales gauntlet — it goes straight to the engineer doing the work.</p>
+        </li>
+        <li>
+          <span class="step-n">02 · 1–2 DAYS</span>
+          <h3>Get a fixed quote &amp; rules</h3>
+          <p>You receive written scope, authorization terms, timeline, and a fixed price before anything starts. Zero surprise invoices.</p>
+        </li>
+        <li>
+          <span class="step-n">03 · DELIVER &amp; RETEST</span>
+          <h3>Fix real risks fast</h3>
+          <p>Get a prioritized, plain-language report with proof and exact fixes. Once your team patches the findings, we retest them to confirm they're closed.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -438,53 +572,61 @@
       </header>
 
       <div class="repo-grid">
-        <article class="card repo reveal">
-          <div class="repo-top"><span class="repo-ico" aria-hidden="true">◆</span><span class="lang lang-rust">Rust</span></div>
+        <a class="card repo reveal" href="https://github.com/s-b-repo/rustsploit" target="_blank" rel="noopener">
+          <div class="repo-top"><span class="repo-ico" aria-hidden="true">◆</span><span class="lang lang-rust">Rust · ★67</span></div>
           <h3>rustsploit</h3>
           <p>Modular exploitation framework. Began as a Rust rewrite of routersploit and grew well past it — the backbone of our custom tooling work.</p>
-        </article>
+          <span class="repo-link">github.com/s-b-repo/rustsploit ↗</span>
+        </a>
 
-        <article class="card repo reveal">
-          <div class="repo-top"><span class="repo-ico" aria-hidden="true">◆</span><span class="lang lang-rust">Rust</span></div>
-          <h3>firec2</h3>
-          <p>Command-and-control server in Rust built around a disclosed Firefox exploit — written to test whether a defender's tooling actually catches the channel.</p>
-        </article>
+        <a class="card repo reveal" href="https://github.com/s-b-repo/camio" target="_blank" rel="noopener">
+          <div class="repo-top"><span class="repo-ico" aria-hidden="true">◆</span><span class="lang lang-rust">Rust · ★2</span></div>
+          <h3>camio</h3>
+          <p>Local-first, fingerprint-transparent web security testing workbench in Rust — an open alternative to Burp/Caido for authorized app assessments.</p>
+          <span class="repo-link">github.com/s-b-repo/camio ↗</span>
+        </a>
 
-        <article class="card repo reveal">
+        <a class="card repo reveal" href="https://github.com/s-b-repo/cau" target="_blank" rel="noopener">
+          <div class="repo-top"><span class="repo-ico" aria-hidden="true">◆</span><span class="lang lang-go">Go</span></div>
+          <h3>cau</h3>
+          <p>Transparent open-source endpoint detection &amp; malware-detection engine in Go — built for telemetry clarity and defensive validation.</p>
+          <span class="repo-link">github.com/s-b-repo/cau ↗</span>
+        </a>
+
+        <a class="card repo reveal" href="https://github.com/s-b-repo/iNode-VPN" target="_blank" rel="noopener">
           <div class="repo-top"><span class="repo-ico" aria-hidden="true">◆</span><span class="lang lang-c">C++ / Python</span></div>
           <h3>iNode-VPN</h3>
           <p>Clean-room reimplementation of the H3C SSL VPN client — protocol reversed from the wire, then rebuilt as fully open source.</p>
-        </article>
+          <span class="repo-link">github.com/s-b-repo/iNode-VPN ↗</span>
+        </a>
 
-        <article class="card repo reveal">
+        <a class="card repo reveal" href="https://github.com/s-b-repo/onlyoffice-mcp-server" target="_blank" rel="noopener">
+          <div class="repo-top"><span class="repo-ico" aria-hidden="true">◆</span><span class="lang lang-py">Python · ★3</span></div>
+          <h3>onlyoffice-mcp-server</h3>
+          <p>77-tool async MCP server for Office documents with defense-in-depth protections against document-borne attacks and prompt injection.</p>
+          <span class="repo-link">github.com/s-b-repo/onlyoffice-mcp-server ↗</span>
+        </a>
+
+        <a class="card repo reveal" href="https://github.com/s-b-repo/i2p-destheader-supercookie-poc" target="_blank" rel="noopener">
           <div class="repo-top"><span class="repo-ico" aria-hidden="true">◆</span><span class="lang lang-py">Python</span></div>
-          <h3>i2p-zero-exploits</h3>
-          <p>Published proof-of-concept exploits from independent I2P research, disclosed March 2026. Reproducible, not theoretical.</p>
-        </article>
+          <h3>i2p-destheader-supercookie-poc</h3>
+          <p>Reproducible vulnerability research PoC showing how I2P HTTP server tunnels expose a persistent per-visitor identifier header.</p>
+          <span class="repo-link">github.com/s-b-repo/i2p-destheader-supercookie-poc ↗</span>
+        </a>
 
-        <article class="card repo reveal">
-          <div class="repo-top"><span class="repo-ico" aria-hidden="true">◆</span><span class="lang lang-py">Python</span></div>
-          <h3>gsoap-poc-exploits-2.7</h3>
-          <p>Working PoCs against gSOAP 2.7 — the kind of embedded-stack vulnerability research that vendor product testing turns up.</p>
-        </article>
-
-        <article class="card repo reveal">
+        <a class="card repo reveal" href="https://github.com/s-b-repo/p2soc" target="_blank" rel="noopener">
           <div class="repo-top"><span class="repo-ico" aria-hidden="true">◆</span><span class="lang lang-py">Python</span></div>
           <h3>p2soc</h3>
           <p>SOC video wall on a Raspberry Pi 5 — Wazuh, Zabbix and Grafana panels with Vaultwarden-backed auto-login and an autossh jump tunnel.</p>
-        </article>
+          <span class="repo-link">github.com/s-b-repo/p2soc ↗</span>
+        </a>
 
-        <article class="card repo reveal">
-          <div class="repo-top"><span class="repo-ico" aria-hidden="true">◆</span><span class="lang lang-py">Python</span></div>
+        <a class="card repo reveal" href="https://github.com/s-b-repo/nfsmw-2005-re" target="_blank" rel="noopener">
+          <div class="repo-top"><span class="repo-ico" aria-hidden="true">◆</span><span class="lang lang-py">Python · ★19</span></div>
           <h3>nfsmw-2005-re</h3>
-          <p>Long-form reverse engineering: 27 subsystems mapped, 6,511 functions named, 85.2% of attribute hashes cracked, working mod SDK.</p>
-        </article>
-
-        <article class="card repo reveal">
-          <div class="repo-top"><span class="repo-ico" aria-hidden="true">◆</span><span class="lang lang-blue">Research</span></div>
-          <h3>cardsz</h3>
-          <p>RFID/NFC card security assessment guide — Proxmark3 methodology for Mifare, HID, iCLASS and NTAG, used on physical engagements.</p>
-        </article>
+          <p>Long-form reverse engineering: 27 subsystems mapped, 6,511 functions named, 85.2% of attribute hashes cracked, plus a cross-platform C SDK.</p>
+          <span class="repo-link">github.com/s-b-repo/nfsmw-2005-re ↗</span>
+        </a>
       </div>
 
       <div class="tools-foot reveal">
@@ -528,6 +670,11 @@
         </details>
 
         <details class="card faq reveal">
+          <summary>How do pricing and engagement timelines work?</summary>
+          <p>Fixed-scope engagements start from $1,800 for a Code Audit Sprint, $2,500 for a Web App Pentest, $3,500 for a Vendor Product Review, and $4,000 for a Wazuh/Elastic detection build and handover. You receive a written fixed quote and timeline within 1–2 business days, and every audit includes a retest after fixes.</p>
+        </details>
+
+        <details class="card faq reveal">
           <summary>Can I see your work before hiring you?</summary>
           <p>Yes — that is the point of the section above. Over 300 public tools and research projects, including Rustsploit, clean-room reverse engineering of an enterprise SSL VPN client, independent I2P and gSOAP proof-of-concept exploits, and SOC tooling. The tooling described on this site is the same work we build engagements on.</p>
         </details>
@@ -549,16 +696,16 @@
       </div>
 
       <!--<div class="reveal">
-        <a class="contact-mail" href="mailto:stephanbotesIT@proton.me?subject=Security%20engagement%20enquiry">
+        <a class="contact-mail" href="mailto:stephan@cybersec.org.za?subject=Security%20engagement%20enquiry">
           <span class="contact-mail-ico" aria-hidden="true">✉</span>
-          <span><b>stephanbotesIT@proton.me</b><small>Encrypted communications · replies within 1–2 business days</small></span>
+          <span><b>stephan@cybersec.org.za</b><small>Encrypted communications · replies within 1–2 business days</small></span>
         </a>
       </div>-->
 
       <div class="reveal">
-        <a class="contact-mail" href="mailto:stephanbotesIT@proton.me">
+        <a class="contact-mail" href="mailto:stephan@cybersec.org.za">
           <span class="contact-mail-ico" aria-hidden="true">✉</span>
-          <span><b>stephanbotesIT@proton.me</b><small>Encrypted ProtonMail</small></span>
+          <span><b>stephan@cybersec.org.za</b><small>Direct email · replies in 1–2 business days</small></span>
         </a>
       </div>
 
@@ -588,7 +735,7 @@
       <a href="/contact">Contact</a>
     </nav>
     <div class="footer-meta">
-      <a href="mailto:stephanbotesIT@proton.me">stephanbotesIT@proton.me</a>
+      <a href="mailto:stephan@cybersec.org.za">stephan@cybersec.org.za</a>
       <a href="/.well-known/security.txt">security.txt</a>
       <span>&copy; <span id="year">2026</span> Cyber Sec. Authorized testing only.</span>
     </div>
@@ -597,6 +744,6 @@
 
 <a class="to-top" href="#top" aria-label="Back to top">↑</a>
 
-<script src="assets/main.js?v=eeefd7b5" defer></script>
+<script src="assets/main.js?v=1c09879e" defer></script>
 </body>
 </html>

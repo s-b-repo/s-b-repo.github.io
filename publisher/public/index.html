@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101a2a" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Research Publisher | Cyber Sec</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon-192.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="module" src="/editor.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to editor</a>
+  <header class="top-bar">
+    <div class="frame top-inner">
+      <a class="identity" href="/" aria-label="Cyber Sec Publisher"><img src="/icon-192.png" width="36" height="36" alt="" /> Cyber Sec</a>
+      <div class="session">
+        <span class="connection" id="connection" role="status">Checking connection</span>
+        <a class="button secondary compact" id="connect" href="/connect" hidden>Sign in</a>
+        <a class="button secondary compact" id="sign-out" href="/cdn-cgi/access/logout" hidden>Sign out</a>
+        <button class="button secondary compact" id="install" type="button" hidden>Install</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame" id="main">
+    <header class="intro">
+      <h1>Research publisher</h1>
+      <p>Prepare a report here, then publish it to Cyber Sec and its GitHub Pages mirror.</p>
+    </header>
+
+    <section class="panel shared" id="shared" aria-labelledby="share-title" hidden>
+      <div><h2 id="share-title">Shared files are ready</h2><p id="shared-files"></p></div>
+      <div class="actions"><button class="button" id="import-shared" type="button">Import files</button><button class="button secondary" id="dismiss-shared" type="button">Dismiss</button></div>
+    </section>
+
+    <div class="workspace">
+      <form id="editor" class="editor" novalidate>
+        <section class="panel" aria-labelledby="files-title">
+          <h2 id="files-title">Import files</h2>
+          <label class="drop-zone" id="drop-zone" for="file-input">
+            <input type="file" id="file-input" class="sr-only" accept=".md,.markdown,.txt,.pdf,text/markdown,text/plain,application/pdf" multiple />
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <strong>Drop files here <span>or choose files</span></strong>
+            <span>Markdown or text up to 256 KiB. PDF up to 10 MiB.</span>
+          </label>
+          <div class="file-row" id="pdf-row" hidden><span id="pdf-name"></span><button class="text-button" id="remove-pdf" type="button">Remove attachment</button></div>
+          <p class="feedback" id="file-status" role="status" hidden></p>
+        </section>
+
+        <section class="panel" aria-labelledby="details-title">
+          <h2 id="details-title">Report details</h2>
+          <label>Title<input name="title" required maxlength="160" /></label>
+          <div class="field-grid">
+            <label>Author<input name="author" required maxlength="120" autocomplete="name" /></label>
+            <label>Publication date<input name="date" type="date" min="1900-01-01" required /></label>
+          </div>
+          <label for="slug">Report URL</label>
+          <div class="slug-field"><span aria-hidden="true">research-</span><input id="slug" name="slug" required maxlength="80" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" autocapitalize="off" spellcheck="false" aria-describedby="slug-help" /><span aria-hidden="true">.html</span></div>
+          <p class="hint" id="slug-help">Use lowercase words separated by hyphens.</p>
+          <label>Summary<textarea name="summary" rows="3" required maxlength="700"></textarea></label>
+          <label>Source URL <span class="optional">optional</span><input name="sourceUrl" type="url" maxlength="1024" placeholder="https://" /></label>
+          <details class="translations" id="translations">
+            <summary>Afrikaans title and summary <span class="optional">optional</span></summary>
+            <label lang="af">Titel<input name="afTitle" maxlength="160" lang="af" /></label>
+            <label lang="af">Opsomming<textarea name="afSummary" rows="3" maxlength="700" lang="af"></textarea></label>
+          </details>
+        </section>
+
+        <section class="panel" aria-labelledby="body-title">
+          <h2 id="body-title">Report text</h2>
+          <label for="body-text">Markdown or plain text</label>
+          <textarea id="body-text" name="body" class="body-text" rows="11" placeholder="## Introduction" aria-describedby="body-help"></textarea>
+          <p class="hint" id="body-help">For a PDF-only report, leave this field blank.</p>
+        </section>
+
+        <div class="editor-actions">
+          <p id="save-status" class="hint" role="status">Drafts are saved on this device.</p>
+          <div class="actions">
+            <button class="button secondary" id="clear-draft" type="button">Clear draft</button>
+            <button class="button" type="submit">Review publication</button>
+          </div>
+        </div>
+        <p class="feedback" id="editor-status" role="status" hidden></p>
+      </form>
+
+      <aside class="sidebar" aria-label="Research and publishing status">
+        <section class="panel" aria-labelledby="preview-title">
+          <h2 id="preview-title">Report preview</h2>
+          <p id="preview-empty" class="hint">Add a title, report text or PDF to see your draft here.</p>
+          <article id="preview" class="preview" aria-label="Draft preview" hidden>
+            <h3 id="preview-heading"></h3>
+            <p class="hint" id="preview-meta"></p>
+            <p id="preview-summary"></p>
+            <span class="attachment" id="preview-pdf" hidden>PDF attachment</span>
+            <div class="prose" id="preview-body"></div>
+          </article>
+        </section>
+
+        <section class="panel" id="deployment" aria-labelledby="deployment-title" hidden>
+          <div class="panel-title"><h2 id="deployment-title" tabindex="-1">Last publication</h2><button type="button" class="text-button" id="refresh-deploy">Refresh</button></div>
+          <p id="deploy-status" role="status"></p>
+          <ul class="deployment-jobs" id="deploy-jobs"></ul>
+          <div class="actions links"><a id="report-link">View report</a><a id="commit-link">GitHub commit</a><a id="runs-link" hidden>Deployment logs</a></div>
+        </section>
+
+        <section class="panel" aria-labelledby="published-title">
+          <div class="panel-title"><h2 id="published-title">Published reports</h2><button class="text-button" type="button" id="refresh-reports">Refresh</button></div>
+          <p id="list-status" class="hint" role="status">Connect to edit a published report.</p>
+          <ul class="published-list" id="report-list"></ul>
+          <a class="site-link" href="https://cybersec.org.za/research.html">Open the research index <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <section class="panel" aria-labelledby="site-status-title" id="site-status-panel" hidden>
+          <div class="panel-title"><h2 id="site-status-title">Site status</h2><button class="text-button" type="button" id="refresh-site">Check</button></div>
+          <p class="hint" id="site-status" role="status"></p>
+          <ul class="deployment-jobs" id="site-checks"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="review-title" id="review-dialog">
+    <form method="dialog">
+      <h2 id="review-title">Publish this report?</h2>
+      <p class="review-heading" id="review-name"></p>
+      <p id="review-summary"></p>
+      <p class="hint" id="review-pdf" hidden></p>
+      <div class="prose review-body" id="review-body" hidden></div>
+      <p id="review-description"></p>
+      <p class="feedback" id="publish-status" role="status" hidden></p>
+      <div class="actions">
+        <button class="button secondary" id="cancel-publish" autofocus>Back to draft</button>
+        <button class="button" id="publish" type="button">Publish report</button>
+      </div>
+    </form>
+  </dialog>
+  <noscript><p class="frame">Turn on JavaScript to edit and save reports in this app.</p></noscript>
+</body>
+</html>

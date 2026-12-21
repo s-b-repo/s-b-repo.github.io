@@ -1,0 +1,20 @@
+name = "cybersec-publisher"
+main = "src/worker.mjs"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+
+routes = [{ pattern = "publisher.cybersec.org.za", custom_domain = true }]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+ADMIN_HOST = "publisher.cybersec.org.za"
+ACCESS_TEAM = "your-team.cloudflareaccess.com"
+ACCESS_AUD = "replace-with-application-audience"
+ADMIN_EMAILS = "replace-with-your-access-email@example.com"
+GITHUB_REPOSITORY = "s-b-repo/s-b-repo.github.io"
+GITHUB_BRANCH = "main"

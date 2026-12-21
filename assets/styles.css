@@ -204,7 +204,7 @@ h3{font-size:1.18rem;letter-spacing:0}
 .eyebrow{font-family:var(--font-mono);font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;letter-spacing:.04em}
 .blip{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc-glow);animation:pulse 1.6s 2}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--acc-glow)}70%{box-shadow:0 0 0 10px rgba(43,127,255,0)}100%{box-shadow:0 0 0 0 rgba(43,127,255,0)}}
-.lede{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--muted);max-width:36ch;margin:1.4rem 0 0}
+.lede{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--muted);max-width:50ch;margin:1.35rem 0 0}
 .lede strong{color:var(--text)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0 0}
 .hero-stats{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2.6rem 0 0;padding:1.5rem 0 0;border-top:1px solid var(--line-soft)}
@@ -331,10 +331,50 @@ h3{font-size:1.18rem;letter-spacing:0}
 
 /* ---- steps ---- */
 .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin:0;padding:0;counter-reset:s}
+.steps.steps-3{grid-template-columns:repeat(3,1fr)}
 .steps li{position:relative;padding:1.6rem 1.4rem;border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--surface)}
 .step-n{font-family:var(--font-mono);font-size:.8rem;color:var(--acc);letter-spacing:.1em}
 .steps h3{margin:.6rem 0 .4rem;font-size:1.12rem}
 .steps p{color:var(--muted);font-size:.92rem;margin:0}
+
+/* ---- scannable offers & service actions ---- */
+.offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.offer-card{display:flex;flex-direction:column;padding:1.8rem 1.7rem}
+.offer-top{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;margin-bottom:.75rem;flex-wrap:wrap}
+.offer-tag{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:.24rem .55rem}
+.offer-price{font-family:var(--font-display);font-weight:700;font-size:1.35rem;color:var(--text);white-space:nowrap}
+.offer-price small{font-family:var(--font-mono);font-size:.68rem;font-weight:500;color:var(--faint);letter-spacing:.04em}
+.offer-card h3{font-size:1.28rem;margin:.2rem 0 .5rem}
+.offer-card p{color:var(--muted);margin:0 0 .9rem;font-size:.96rem}
+.offer-card .svc-list{margin:0 0 1.3rem}
+.offer-card .btn{margin-top:auto;align-self:flex-start}
+.svc-meta{margin:1.1rem 0 0;font-family:var(--font-mono);font-size:.78rem;color:var(--faint)}
+.svc-meta strong{color:var(--text)}
+.svc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.2rem;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--line-soft)}
+.svc-link{font-family:var(--font-mono);font-size:.82rem;color:var(--acc);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.svc-link:hover{color:var(--text);text-decoration-color:var(--acc)}
+.partner-card{margin-top:1.5rem;padding:clamp(1.6rem,3vw,2.2rem);border-color:var(--acc);background:linear-gradient(135deg,rgba(43,127,255,.1),rgba(8,17,31,.8) 65%);display:grid;grid-template-columns:1.2fr auto;gap:1.5rem 2rem;align-items:center}
+.partner-card h3{font-size:clamp(1.35rem,2.3vw,1.7rem);margin:.45rem 0 .55rem}
+.partner-card p{color:var(--muted);margin:0;max-width:60ch}
+.price-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--surface)}
+.price-table{width:100%;border-collapse:collapse;font-size:.94rem;min-width:620px}
+.price-table th,.price-table td{padding:.9rem 1.1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft)}
+.price-table th{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);background:var(--ink-2)}
+.price-table tr:last-child td{border-bottom:0}
+.price-table td{color:var(--muted)}
+.price-table td:first-child{color:var(--text);font-weight:600}
+.price-table td a{color:var(--acc);font-family:var(--font-mono);font-size:.82rem;white-space:nowrap}
+.price-table td a:hover{text-decoration:underline}
+.inline-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:0 0 1.4rem}
+.btn-sm{padding:.52rem .95rem;font-size:.8rem;border-radius:8px}
+.next-steps{list-style:none;margin:1.3rem 0;padding:1.1rem 1.2rem;border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--surface);display:grid;gap:.6rem}
+.next-steps li{font-size:.92rem;color:var(--muted);display:flex;gap:.65rem;align-items:baseline}
+.next-steps b{font-family:var(--font-mono);font-size:.78rem;color:var(--acc);flex-shrink:0}
+.entity-line{font-family:var(--font-mono);font-size:.78rem;color:var(--faint);margin:.5rem 0 0}
+.entity-line strong{color:var(--muted)}
+.form-hint{font-family:var(--font-mono);font-size:.76rem;color:var(--faint);margin:.65rem 0 0;line-height:1.5}
+.hero-entity{margin:1.1rem 0 0;font-family:var(--font-mono);font-size:.76rem;color:var(--faint)}
+.hero-entity strong{color:var(--muted)}
 
 /* ---- credentials ---- */
 .cred-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
@@ -564,8 +604,8 @@ h3{font-size:1.18rem;letter-spacing:0}
 /* ---- responsive ---- */
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr}
-  .about-grid,.contact-grid,.share-grid{grid-template-columns:1fr}
-  .repo-grid,.cred-grid,.steps,.struggle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-grid,.contact-grid,.share-grid,.partner-card{grid-template-columns:1fr}
+  .repo-grid,.cred-grid,.steps,.steps.steps-3,.struggle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero-term{order:2}
   .industry-grid,.values-grid{grid-template-columns:repeat(2,1fr)}
   .resource-grid{grid-template-columns:repeat(2,1fr)}
@@ -580,7 +620,7 @@ h3{font-size:1.18rem;letter-spacing:0}
 }
 @media (max-width:680px){
   body{font-size:16px}
-  .svc-grid,.struggle-grid{grid-template-columns:1fr}
+  .svc-grid,.struggle-grid,.offer-grid,.steps.steps-3{grid-template-columns:1fr}
   .repo-grid,.cred-grid,.steps,.hero-stats,.svc-list.cols,.about-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer-inner,.trust-inner{grid-template-columns:1fr}
   .footer-inner{gap:1.6rem}
