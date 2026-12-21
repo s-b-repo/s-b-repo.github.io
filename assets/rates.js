@@ -4,18 +4,18 @@
    store page only — every engagement is still quoted and invoiced in USD. */
 window.CS_RATES = {
   base: "USD",
-  updated: "14 Dec 2026",
+  updated: "21 Dec 2026",
   rates: {
     USD: 1,
-    ZAR: 17.4605,
-    EUR: 0.9269,
-    GBP: 0.774,
-    AUD: 1.5328,
-    CAD: 1.4375,
-    CHF: 0.8624,
+    ZAR: 17.7455,
+    EUR: 0.9361,
+    GBP: 0.7823,
+    AUD: 1.547,
+    CAD: 1.4416,
+    CHF: 0.8684,
     AED: 3.6725,
-    SGD: 1.2965,
-    INR: 92.5534,
-    NZD: 1.8566,
+    SGD: 1.3022,
+    INR: 92.5851,
+    NZD: 1.867,
   }
 };
