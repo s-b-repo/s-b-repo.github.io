@@ -12,6 +12,7 @@ on:
       - '.well-known/**'
       - 'af/**'
       - 'assets/**'
+      - 'need-for-kassie/**'
       - 'papers/**'
       - 'content/**'
       - 'tools/*.mjs'

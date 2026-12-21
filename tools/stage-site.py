@@ -19,7 +19,7 @@ def stage(destination: Path) -> None:
     ads = ROOT / "need-for-kassie" / "ads"
     published_files += [ads / "sponsors.json"] + list(ads.glob("*.webp"))
     published_files.extend(ROOT / name for name in (
-        ".nojekyll", "_headers", ".well-known/security.txt", "feed.xml", "llms.txt", "robots.txt",
+        ".nojekyll", "_headers", ".well-known/security.txt", "app-ads.txt", "feed.xml", "llms.txt", "robots.txt",
         "sitemap.xml", "d36cc885471936f7a89115da13f8df68.txt",
     ))
     if (ROOT / "CNAME").exists():

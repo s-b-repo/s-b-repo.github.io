@@ -2,5 +2,23 @@
   "about": "Paid adverts in Need for Kassie (https://github.com/s-b-repo/need-for-kassie): the game's billboards, ad boards, roadside billboards, bus shelter panels, wall posters and taxi-rank banners. Edit with the game's tools/sponsor.mjs. A creative: id, advertiser, image (2:1 .webp), tall (optional 2:3 .webp, needed for shelter and wall), places, weight (0 pauses), start and end (YYYY-MM-DD). At most 8.",
   "report": "https://cybersec.org.za/need-for-kassie/ads/impressions",
   "rotate": 0,
-  "creatives": []
+  "creatives": [
+    {
+      "id": "cybersec-house",
+      "advertiser": "cybersec.org.za",
+      "image": "cybersec-house.webp",
+      "places": [
+        "billboard",
+        "board",
+        "roadside",
+        "shelter",
+        "wall",
+        "rank"
+      ],
+      "weight": 1,
+      "tall": "cybersec-house-tall.webp",
+      "start": "2026-12-21",
+      "end": "2027-12-31"
+    }
+  ]
 }
