@@ -50,10 +50,11 @@
 <link rel="stylesheet" href="assets/styles.css?v=1d24268e" />
 
 <style>
-  .store-notice{margin:1.6rem 0 0;padding:1.15rem 1.35rem;border:1px solid var(--acc);border-left-width:3px;border-radius:12px;
-    background:linear-gradient(135deg,rgba(43,127,255,.09),rgba(0,0,0,.4));font-size:.95rem;line-height:1.65;color:var(--text)}
-  .store-notice strong{color:var(--acc)}
-  .store-notice .warn{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:.4rem}
+  .store-notice{margin:1.6rem 0 0;padding:1rem 1.25rem;border:1px solid var(--line-soft);border-left:3px solid var(--acc);border-radius:10px;
+    background:rgba(16,28,47,.7);font-size:.93rem;line-height:1.6;color:var(--muted)}
+  .store-notice strong{color:var(--text)}
+  .store-notice a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+  .store-notice .warn{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:.35rem}
   .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1.2rem;margin-top:1.9rem}
   .prod{display:flex;flex-direction:column;padding:1.5rem 1.5rem 1.4rem}
   .prod-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.9rem}
@@ -191,8 +192,8 @@
       <p class="page-sub reveal">The source is public — read it before you commit to anything. What you pay for is <strong>the engineer who wrote it</strong>: support, improvements, and customisation for your environment, plus the engagements the tooling was built for. Everything here is for <strong>authorized security testing and education</strong>.</p>
 
       <div class="store-notice reveal" role="note">
-        <span class="warn">⚠ Authorized use only — liability notice</span>
-        Everything on this page is published for <strong>lawful, authorized</strong> security testing, research, and education. <strong>You are solely responsible for how you use it.</strong> Cyber Sec accepts <strong>no liability</strong> for any misuse, damage, data loss, service disruption, or legal consequence arising from your use of these tools. By downloading or commissioning work, you confirm you have explicit <strong>written authorization</strong> to test any system you target and that you will comply with all applicable laws. All tooling is provided <strong>as-is, without warranty</strong>.
+        <span class="warn">Responsible use &amp; licensing</span>
+        All tooling and services here are intended for authorized security testing, research, and education. Written authorization from the system owner is required before testing any target. Open-source tooling is provided as-is without warranty, and users are responsible for lawful use in their jurisdiction. <a href="#terms">Read full terms &rarr;</a>
       </div>
 
       <div class="ccy-bar reveal">
@@ -462,13 +463,13 @@
   <section class="section section-alt" id="terms" aria-labelledby="terms-h">
     <div class="wrap">
       <header class="section-head reveal">
-        <p class="kicker">// the fine print</p>
-        <h2 id="terms-h">Terms &amp; liability</h2>
+        <p class="kicker">// licensing &amp; scope</p>
+        <h2 id="terms-h">Terms &amp; responsible use</h2>
       </header>
-      <p class="store-terms reveal"><strong>Authorized, lawful use only.</strong> The tooling listed here is offensive- and defensive-security software, published for legitimate security testing, research, and education. <strong>You alone are responsible for how you use it.</strong> You must have explicit written authorization for any system, network, or application you test. Using these tools against systems you do not own or lack permission to test may be illegal.</p>
-      <p class="store-terms reveal"><strong>No liability.</strong> To the maximum extent permitted by law, Cyber Sec and Stephan Botes accept no liability for any direct, indirect, incidental, or consequential damage, data loss, service disruption, financial loss, or legal consequence arising from the download or use — or misuse — of any tool listed here. Everything is provided <strong>as-is and without warranty</strong> of any kind.</p>
-      <p class="store-terms reveal"><strong>What the per-tool fee buys.</strong> Prices shown are a starting point for a single tool and cover installation and configuration help, bug fixes and improvements prioritised for you, and customisation to your environment and rules of engagement. Anything larger is quoted per scope. The source stays published either way — you are paying for the work and the time, not for access.</p>
-      <p class="store-terms reveal">Paid work is scoped, priced and authorized in writing before it starts. Questions about scope, licensing, or authorization? <a href="/contact">Get in touch</a> first.</p>
+      <p class="store-terms reveal"><strong>Authorized testing only.</strong> All tools and engagements are provided for lawful security assessment, defensive validation, research, and education. Explicit written authorization from the system owner is required before testing any system, network, or application.</p>
+      <p class="store-terms reveal"><strong>Warranty &amp; liability.</strong> Open-source tooling is provided as-is, without express or implied warranty. To the maximum extent permitted by applicable law, Sentinel Cyber Solutions (Pty) Ltd (trading as Cyber Sec) and its founder accept no liability for unauthorized use, misuse, or resulting loss, damage, or service disruption.</p>
+      <p class="store-terms reveal"><strong>What per-tool pricing covers.</strong> Listed starting fees cover setup and configuration support, prioritised bug fixes and enhancements, and environment-specific customisation for a single tool. Source code remains public where listed — you are paying for engineering time and support, not repository access.</p>
+      <p class="store-terms reveal">Custom engagements are scoped, priced, and authorized in writing prior to kickoff. Questions about licensing, scope, or compliance? <a href="/contact">Get in touch</a>.</p>
       <div class="tools-foot reveal" style="margin-top:1.6rem">
         <a class="btn btn-primary" href="/contact">Talk to us first <span aria-hidden="true">→</span></a>
       </div>
@@ -505,7 +506,7 @@
 
 <a class="to-top" href="#top" aria-label="Back to top">&uarr;</a>
 
-<script src="assets/rates.js?v=e4dd4b28" defer></script>
+<script src="assets/rates.js?v=953530aa" defer></script>
 <script src="assets/main.js?v=1c09879e" defer></script>
 </body>
 </html>
