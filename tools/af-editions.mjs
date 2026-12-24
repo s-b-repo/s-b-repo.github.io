@@ -126,6 +126,9 @@ const editions = {
         ["Veldgidse", "Vind verwysings oor sekuriteitstoetsmetodes en die monitering van ingeboude stelselnutsprogramme.", "/learning#deeper-h", "Sien die hulpbronne (Engels)"],
         ["Toegepaste leer", "Ons artikels verduidelik hoe om opsporing te ontwerp, ’n insidentreaksieplan te oefen en verskafferrisiko te beoordeel.", "/af/resources", "Blaai deur artikels"],
       ]],
+      ["ai", "KI-navorsing", [
+        ["Unifur verduidelik", "’n Video oor Unifur, ons oopbronprojek in Rust wat neurale netwerke blok vir blok oplei.", "/learning-ai-research", "Kyk na die video (Engels)"],
+      ]],
     ],
   },
   facts: {

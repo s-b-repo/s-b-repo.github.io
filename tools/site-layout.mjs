@@ -36,6 +36,7 @@ function parentSection(page) {
   if (page.startsWith("article-")) return "resources";
   if (page.startsWith("research-")) return "research";
   if (page.startsWith("store-")) return "store";
+  if (page.startsWith("learning-")) return "learning";
   return "index";
 }
 

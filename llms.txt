@@ -47,6 +47,7 @@ Cyber Sec is run by Stephan Botes and operates remotely and on-site, worldwide. 
 
 - [Resources index](https://cybersec.org.za/resources)
 - [Learning resources](https://cybersec.org.za/learning): Curated free training, wikis and references we recommend — Professor Messer (CompTIA), HackTricks, PayloadsAllTheThings, LOLOL.farm, and Awesome Hacking.
+- [AI research](https://cybersec.org.za/learning-ai-research): Video walkthrough of Unifur, our open-source Rust project for block-wise neural network training.
 - [Beyond the Scanner](https://cybersec.org.za/article-beyond-the-scanner)
 - [The Red Team Playbook](https://cybersec.org.za/article-red-team-playbook)
 - [The 2026 Security Landscape](https://cybersec.org.za/article-2026-security-landscape)
